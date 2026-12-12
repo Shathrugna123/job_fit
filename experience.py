@@ -1,25 +1,29 @@
-def experience(clean_text):
-    experience_info={
-        "company":[None],
-        "title":None,
-        "duration":None,
-        "responsibilities": []
 
+def experience(clean_text):
+
+    experience_info = {
+        "company": [],
+        "job_title": None,
+        "duration": None,
+        "responsibilities": []
     }
-    lines =clean_text.splitlines()
+
+    lines = clean_text.splitlines()
 
     for line in lines:
-        line = line.stip()
 
+        line = line.strip()
 
-        
+        if not line:
+            continue
+
         # Extract job title
-        if "Developer" in line or "Engineer" in line:
+        if "developer" in line.lower() or "engineer" in line.lower():
             experience_info["job_title"] = line
 
         # Extract company
-        elif "Technologies" in line or "Solutions" in line:
-            experience_info["company"] = line
+        elif "technologies" in line.lower() or "solutions" in line.lower():
+            experience_info["company"].append(line)
 
         # Extract duration
         elif "-" in line and any(month in line for month in [
@@ -36,17 +40,23 @@ def experience(clean_text):
 
 
 # Testing
-resume_text = """
-WORK EXPERIENCE
+if __name__ == "__main__":
 
-Python Developer
-ABC Technologies
-Jan 2025 - Dec 2025
+    resume_text = """
+    WORK EXPERIENCE
 
-Developed REST APIs using Django.
-Worked with MySQL databases.
-"""
+    Python Developer
+    ABC Technologies
+    Jan 2025 - Dec 2025
 
-result = experience(resume_text)
+    Developed REST APIs using Django.
+    Worked with MySQL databases.
+    """
 
-print(result)
+    result = experience(resume_text)
+
+    print("\nEXPERIENCE INFORMATION")
+    print("----------------------")
+
+    for key, value in result.items():
+        print(f"{key}: {value}")
