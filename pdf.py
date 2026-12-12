@@ -1,7 +1,7 @@
-from pathlib import path
+from pathlib import Path
 resume = input("Enter the path to the directory containing PDF files: ")
 def get_pdf_files(resume):
-    file = path(resume)
+    file = Path(resume)
 
     if not file.exists():
         print("The specified path does not exist.")
