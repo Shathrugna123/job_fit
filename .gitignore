@@ -27,3 +27,6 @@ Thumbs.db
 
 # Generated files
 media/
+# Private resume datasets
+dataset/resumes/*
+!dataset/resumes/.gitkeep
