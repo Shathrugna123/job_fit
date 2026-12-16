@@ -1,0 +1,29 @@
+
+# Virtual environment
+jobfit/
+venv/
+.env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django database
+db.sqlite3
+
+# Environment variables and secrets
+.env
+*.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Generated files
+media/
