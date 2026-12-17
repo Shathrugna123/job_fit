@@ -1,0 +1,1920 @@
+﻿canonical_skill,aliases,category
+ABAP,,Programming Languages
+ActionScript,,Programming Languages
+Ada,,Programming Languages
+Apex,,Programming Languages
+Assembly Language,ASM;Assembly,Programming Languages
+Awk,,Programming Languages
+Bash,Bourne Again Shell,Programming Languages
+C,,Programming Languages
+C#,C sharp,Programming Languages
+C++,,Programming Languages
+Clojure,,Programming Languages
+COBOL,,Programming Languages
+CoffeeScript,,Programming Languages
+Common Lisp,,Programming Languages
+Crystal,,Programming Languages
+D,,Programming Languages
+Dart,,Programming Languages
+Delphi,,Programming Languages
+Elixir,,Programming Languages
+Elm,,Programming Languages
+Erlang,,Programming Languages
+F#,,Programming Languages
+Fish Shell,,Programming Languages
+Fortran,,Programming Languages
+GDScript,,Programming Languages
+Go,Golang,Programming Languages
+Groovy,,Programming Languages
+Handlebars,,Programming Languages
+Haskell,,Programming Languages
+Haxe,,Programming Languages
+Java,,Programming Languages
+JavaScript,JS,Programming Languages
+Jinja,,Programming Languages
+Julia,,Programming Languages
+Kotlin,,Programming Languages
+LabVIEW,,Programming Languages
+Lisp,,Programming Languages
+Lua,,Programming Languages
+MATLAB,,Programming Languages
+Move,,Programming Languages
+Nim,,Programming Languages
+Objective-C,,Programming Languages
+Objective-C++,,Programming Languages
+OCaml,,Programming Languages
+Octave,,Programming Languages
+Pascal,,Programming Languages
+Perl,,Programming Languages
+PHP,,Programming Languages
+PL/SQL,,Programming Languages
+PowerShell,pwsh,Programming Languages
+Prolog,,Programming Languages
+PureScript,,Programming Languages
+Python,py,Programming Languages
+R,,Programming Languages
+Racket,,Programming Languages
+Raku,,Programming Languages
+ReasonML,,Programming Languages
+Ruby,,Programming Languages
+Rust,,Programming Languages
+SAS,,Programming Languages
+Scala,,Programming Languages
+Scheme,,Programming Languages
+Scratch,,Programming Languages
+Sed,,Programming Languages
+Smalltalk,,Programming Languages
+Solidity,,Programming Languages
+SQL,Structured Query Language,Programming Languages
+Stata,,Programming Languages
+Swift,,Programming Languages
+SystemVerilog,,Programming Languages
+T-SQL,Transact-SQL,Programming Languages
+Tcl,,Programming Languages
+TypeScript,TS,Programming Languages
+Verilog,,Programming Languages
+VHDL,,Programming Languages
+Visual Basic,VB,Programming Languages
+Visual Basic .NET,VB.NET;VB dot net,Programming Languages
+Vyper,,Programming Languages
+Zig,,Programming Languages
+Zsh,,Programming Languages
+Alpine.js,,Frontend Development
+Angular,,Frontend Development
+AngularJS,,Frontend Development
+Ant Design,AntD,Frontend Development
+Astro,,Frontend Development
+Aurelia,,Frontend Development
+Autoprefixer,,Frontend Development
+Backbone.js,,Frontend Development
+BEM,,Frontend Development
+Bootstrap,,Frontend Development
+Bulma CSS,,Frontend Development
+Chakra UI,,Frontend Development
+Chromatic,,Frontend Development
+CSS,Cascading Style Sheets;CSS3,Frontend Development
+CSS Grid,,Frontend Development
+CSS Modules,,Frontend Development
+Custom Elements,,Frontend Development
+Docusaurus,,Frontend Development
+Element Plus,,Frontend Development
+Eleventy,11ty,Frontend Development
+Ember.js,,Frontend Development
+Emotion CSS,,Frontend Development
+Figma,,Frontend Development
+Flexbox,,Frontend Development
+Fluent UI,,Frontend Development
+Foundation CSS,,Frontend Development
+Framer,,Frontend Development
+Fresh,,Frontend Development
+Gatsby,,Frontend Development
+Headless UI,,Frontend Development
+Hotwire,,Frontend Development
+HTML,HyperText Markup Language;HTML5,Frontend Development
+HTMX,,Frontend Development
+Hugo,,Frontend Development
+Inferno,,Frontend Development
+Jekyll,,Frontend Development
+jQuery,,Frontend Development
+jQuery UI,,Frontend Development
+Ladle,,Frontend Development
+Less CSS,,Frontend Development
+Lightning CSS,,Frontend Development
+Lit,,Frontend Development
+Mantine,,Frontend Development
+Marionette.js,,Frontend Development
+Marko,,Frontend Development
+Material UI,MUI,Frontend Development
+Materialize CSS,,Frontend Development
+Mithril.js,,Frontend Development
+MooTools,,Frontend Development
+Naive UI,,Frontend Development
+Next.js,,Frontend Development
+Nuxt.js,,Frontend Development
+Open Props,,Frontend Development
+Panda CSS,,Frontend Development
+PostCSS,,Frontend Development
+Preact,,Frontend Development
+PrimeReact,,Frontend Development
+PrimeVue,,Frontend Development
+Progressive Web Apps,PWA,Frontend Development
+Quasar Framework,,Frontend Development
+Qwik,,Frontend Development
+Radix UI,,Frontend Development
+React,,Frontend Development
+React Native,,Frontend Development
+Remix,,Frontend Development
+Responsive Web Design,RWD,Frontend Development
+Riot.js,,Frontend Development
+Sass,Syntactically Awesome Style Sheets;SCSS,Frontend Development
+Semantic UI,,Frontend Development
+shadcn/ui,,Frontend Development
+Shadow DOM,,Frontend Development
+SolidJS,,Frontend Development
+Stencil,,Frontend Development
+Stimulus,,Frontend Development
+Storybook,,Frontend Development
+Styled Components,,Frontend Development
+Svelte,,Frontend Development
+SvelteKit,,Frontend Development
+Tailwind CSS,Tailwind,Frontend Development
+Turbo,,Frontend Development
+UnoCSS,,Frontend Development
+Vue.js,Vue,Frontend Development
+Vuetify,,Frontend Development
+Web Components,,Frontend Development
+Webflow,,Frontend Development
+Windi CSS,,Frontend Development
+.NET,DotNet,Backend Development
+.NET Framework,,Backend Development
+.NET MAUI,,Backend Development
+AdonisJS,,Backend Development
+AIOHTTP,,Backend Development
+Appwrite,,Backend Development
+ASP.NET,,Backend Development
+ASP.NET Core,,Backend Development
+ASP.NET MVC,,Backend Development
+ASP.NET Web API,,Backend Development
+Backendless,,Backend Development
+Blazor,,Backend Development
+Bottle,,Backend Development
+Bun,,Backend Development
+CakePHP,,Backend Development
+Celery,,Backend Development
+CherryPy,,Backend Development
+CodeIgniter,,Backend Development
+Contentful,,Backend Development
+Convex,,Backend Development
+Deno,,Backend Development
+Directus,,Backend Development
+Django,,Backend Development
+Django REST Framework,DRF,Backend Development
+Dropwizard,,Backend Development
+Drupal,,Backend Development
+Entity Framework Core,EF Core,Backend Development
+Express.js,Express,Backend Development
+Falcon,,Backend Development
+FastAPI,,Backend Development
+Fastify,,Backend Development
+FeathersJS,,Backend Development
+Flask,,Backend Development
+Ghost CMS,,Backend Development
+Grape,,Backend Development
+Gunicorn,,Backend Development
+Hanami,,Backend Development
+Hapi.js,,Backend Development
+Hasura,,Backend Development
+Helidon,,Backend Development
+Hibernate,,Backend Development
+Jakarta EE,Java EE,Backend Development
+Jakarta Persistence,JPA,Backend Development
+Jakarta RESTful Web Services,JAX-RS,Backend Development
+KeystoneJS,,Backend Development
+Koa.js,Koa,Backend Development
+Laravel,,Backend Development
+Litestar,,Backend Development
+LoopBack,,Backend Development
+Lumen,,Backend Development
+Medusa.js,,Backend Development
+Meteor,,Backend Development
+Micronaut,,Backend Development
+MyBatis,,Backend Development
+NestJS,Nest.js,Backend Development
+Node.js,Node,Backend Development
+Parse Platform,,Backend Development
+Parse Server,,Backend Development
+Payload CMS,,Backend Development
+Phalcon,,Backend Development
+Phoenix Framework,,Backend Development
+Play Framework,,Backend Development
+Plug,,Backend Development
+PocketBase,,Backend Development
+Pyramid,,Backend Development
+Quarkus,,Backend Development
+Resque,,Backend Development
+RQ,Redis Queue,Backend Development
+Ruby on Rails,Rails,Backend Development
+Saleor,,Backend Development
+Sanic,,Backend Development
+Sanity,,Backend Development
+Sidekiq,,Backend Development
+SignalR,,Backend Development
+Sinatra,,Backend Development
+Slim PHP,,Backend Development
+Spring Boot,,Backend Development
+Spring Framework,Spring,Backend Development
+Spring MVC,,Backend Development
+Starlette,,Backend Development
+Strapi,,Backend Development
+Struts,,Backend Development
+Supabase,,Backend Development
+Symfony,,Backend Development
+Tornado,,Backend Development
+uWSGI,,Backend Development
+Vendure,,Backend Development
+Vert.x,,Backend Development
+Web2py,,Backend Development
+WordPress,,Backend Development
+Yii,,Backend Development
+Actix Web,,Web Frameworks
+ASP.NET Web Forms,,Web Frameworks
+Axum,,Web Frameworks
+Beego,,Web Frameworks
+Buffalo,,Web Frameworks
+Chi,,Web Frameworks
+Dioxus,,Web Frameworks
+Echo,,Web Frameworks
+Fiber,,Web Frameworks
+Fiber Go,,Web Frameworks
+Gin,,Web Frameworks
+Gorilla Mux,,Web Frameworks
+Hertz,,Web Frameworks
+Iris Go,,Web Frameworks
+Kitura,,Web Frameworks
+Leptos,,Web Frameworks
+Perfect,,Web Frameworks
+Poem,,Web Frameworks
+Revel,,Web Frameworks
+Rocket,,Web Frameworks
+Scotty,,Web Frameworks
+Servant,,Web Frameworks
+SolidStart,,Web Frameworks
+Vapor,,Web Frameworks
+Warp,,Web Frameworks
+Yesod,,Web Frameworks
+Yew,,Web Frameworks
+AIF360,,Machine Learning
+AIX360,,Machine Learning
+Alibi,,Machine Learning
+Amazon SageMaker,,Machine Learning
+Auto-sklearn,,Machine Learning
+AutoGluon,,Machine Learning
+Ax Platform,,Machine Learning
+Azure Machine Learning,,Machine Learning
+BigML,,Machine Learning
+CatBoost,,Machine Learning
+CausalImpact,,Machine Learning
+CausalML,,Machine Learning
+CausalNex,,Machine Learning
+Cornac,,Machine Learning
+Creme,,Machine Learning
+Darts,,Machine Learning
+DataRobot,,Machine Learning
+DEAP,,Machine Learning
+dlib,,Machine Learning
+DoubleML,,Machine Learning
+DoWhy,,Machine Learning
+EconML,,Machine Learning
+Eli5,,Machine Learning
+Fairlearn,,Machine Learning
+Feature-engine,,Machine Learning
+Featuretools,,Machine Learning
+FLAML,,Machine Learning
+GluonTS,,Machine Learning
+Google Cloud AutoML,,Machine Learning
+H2O AutoML,,Machine Learning
+H2O Driverless AI,,Machine Learning
+H2O.ai,,Machine Learning
+Hyperopt,,Machine Learning
+imbalanced-learn,imblearn,Machine Learning
+implicit,,Machine Learning
+InterpretML,,Machine Learning
+JADBio,,Machine Learning
+Kats,,Machine Learning
+Keras Tuner,,Machine Learning
+KNIME,,Machine Learning
+LensKit,,Machine Learning
+LIBLINEAR,,Machine Learning
+LIBSVM,,Machine Learning
+LightGBM,LGBM,Machine Learning
+LIME,,Machine Learning
+Microsoft Recommenders,,Machine Learning
+ML.NET,,Machine Learning
+MLJ.jl,,Machine Learning
+mlpack,,Machine Learning
+NeuralProphet,,Machine Learning
+Nevergrad,,Machine Learning
+Nixtla MLForecast,,Machine Learning
+Nixtla StatsForecast,,Machine Learning
+Optuna,,Machine Learning
+Orange Data Mining,,Machine Learning
+Prophet,Facebook Prophet,Machine Learning
+PyCaret,,Machine Learning
+PyWhy,,Machine Learning
+RapidMiner,,Machine Learning
+Ray Tune,,Machine Learning
+RecBole,,Machine Learning
+Responsible AI Toolbox,,Machine Learning
+River,,Machine Learning
+scikit-learn,sklearn;Scikit Learn,Machine Learning
+SHAP,,Machine Learning
+Shogun,,Machine Learning
+sktime,,Machine Learning
+SMAC,,Machine Learning
+Statsmodels,,Machine Learning
+Surprise,,Machine Learning
+TensorFlow Decision Forests,TF-DF,Machine Learning
+TensorFlow Probability,TFP,Machine Learning
+TensorFlow Ranking,,Machine Learning
+TensorFlow Recommenders,TFRS,Machine Learning
+TPOT,,Machine Learning
+tsfresh,,Machine Learning
+Vertex AI AutoML,,Machine Learning
+Vowpal Wabbit,VW,Machine Learning
+Vowpal Wabbit contextual bandits,,Machine Learning
+Weights & Biases Sweeps,,Machine Learning
+Weka,,Machine Learning
+XGBoost,XGB,Machine Learning
+Apache MXNet,,Deep Learning
+Apache TVM,,Deep Learning
+AutoAWQ,,Deep Learning
+AutoGPTQ,,Deep Learning
+AWQ,,Deep Learning
+BentoML,,Deep Learning
+bitsandbytes,,Deep Learning
+Caffe,,Deep Learning
+Caffe2,,Deep Learning
+Chainer,,Deep Learning
+CNTK,,Deep Learning
+Colossal-AI,,Deep Learning
+Core ML,,Deep Learning
+DeepSpeed,,Deep Learning
+DGL,Deep Graph Library,Deep Learning
+ExecuTorch,,Deep Learning
+FairScale,,Deep Learning
+Flax,,Deep Learning
+GGML,,Deep Learning
+GGUF,,Deep Learning
+GPflow,,Deep Learning
+GPTQ,,Deep Learning
+GPyTorch,,Deep Learning
+Haiku,,Deep Learning
+Horovod,,Deep Learning
+Hugging Face Accelerate,,Deep Learning
+IREE,,Deep Learning
+JAX,,Deep Learning
+Keras,,Deep Learning
+KerasCV,,Deep Learning
+KerasNLP,,Deep Learning
+Lightning AI,,Deep Learning
+llama.cpp,,Deep Learning
+MediaPipe,,Deep Learning
+Megatron-LM,,Deep Learning
+MindSpore,,Deep Learning
+MLC LLM,,Deep Learning
+MNN,,Deep Learning
+MXNet,,Deep Learning
+NCNN,,Deep Learning
+NumPyro,,Deep Learning
+NVIDIA NeMo,,Deep Learning
+NVIDIA TAO Toolkit,,Deep Learning
+NVIDIA Triton Inference Server,,Deep Learning
+ONNX,,Deep Learning
+ONNX Runtime,,Deep Learning
+OpenVINO,,Deep Learning
+Optimum,,Deep Learning
+PaddlePaddle,,Deep Learning
+PennyLane,,Deep Learning
+Pyro,,Deep Learning
+PyTorch,torch,Deep Learning
+PyTorch Geometric Temporal,,Deep Learning
+PyTorch Lightning,,Deep Learning
+Quanto,,Deep Learning
+Ray Train,,Deep Learning
+Spektral,,Deep Learning
+TensorFlow,TF,Deep Learning
+TensorFlow Distributed,,Deep Learning
+TensorFlow Extended,TFX,Deep Learning
+TensorFlow Hub,,Deep Learning
+TensorFlow Lite,TFLite,Deep Learning
+TensorFlow Serving,,Deep Learning
+TensorFlow.js,TFJS,Deep Learning
+TensorNetwork,,Deep Learning
+TensorRT,,Deep Learning
+TFLite Micro,,Deep Learning
+Theano,,Deep Learning
+TorchAudio,,Deep Learning
+TorchGeometric,PyG,Deep Learning
+TorchScript,,Deep Learning
+TorchServe,,Deep Learning
+TorchText,,Deep Learning
+TorchVision,,Deep Learning
+Triton,,Deep Learning
+TVM,,Deep Learning
+AI4Bharat IndicTrans,,Natural Language Processing
+AllenNLP,,Natural Language Processing
+Apache OpenNLP,,Natural Language Processing
+BERTScore,,Natural Language Processing
+BLEURT,,Natural Language Processing
+blingfire,,Natural Language Processing
+Botpress,,Natural Language Processing
+chrF,,Natural Language Processing
+Cleanlab,,Natural Language Processing
+COMET,,Natural Language Processing
+Coqui TTS,,Natural Language Processing
+CoreNLP,Stanford CoreNLP,Natural Language Processing
+DeepEval,,Natural Language Processing
+DeepPavlov,,Natural Language Processing
+DeepSpeech,,Natural Language Processing
+Dialogflow,,Natural Language Processing
+Ekphrasis,,Natural Language Processing
+eSpeak NG,,Natural Language Processing
+ESPnet,,Natural Language Processing
+fastText,,Natural Language Processing
+Festival TTS,,Natural Language Processing
+Flair NLP,,Natural Language Processing
+Gensim,,Natural Language Processing
+Gentle forced aligner,,Natural Language Processing
+Haystack,,Natural Language Processing
+HuBERT,,Natural Language Processing
+Hugging Face Tokenizers,,Natural Language Processing
+Indic NLP Library,,Natural Language Processing
+IndicTrans2,,Natural Language Processing
+iNLTK,,Natural Language Processing
+jiwer,,Natural Language Processing
+Kaldi,,Natural Language Processing
+LangSmith,,Natural Language Processing
+MaryTTS,,Natural Language Processing
+Microsoft Bot Framework,,Natural Language Processing
+Microsoft Recognizers Text,,Natural Language Processing
+Mimic 3,,Natural Language Processing
+Montreal Forced Aligner,,Natural Language Processing
+Moses tokenizer,,Natural Language Processing
+NeMo ASR,,Natural Language Processing
+NLTK,Natural Language Toolkit,Natural Language Processing
+Pattern,,Natural Language Processing
+Piper TTS,,Natural Language Processing
+Polyglot,,Natural Language Processing
+Presidio,,Natural Language Processing
+Promptfoo,,Natural Language Processing
+pyannote.audio,,Natural Language Processing
+PySBD,,Natural Language Processing
+PyThaiNLP,,Natural Language Processing
+RAGAS,,Natural Language Processing
+Rasa,,Natural Language Processing
+Resemblyzer,,Natural Language Processing
+ROUGE,,Natural Language Processing
+SacreBLEU,,Natural Language Processing
+SentencePiece,,Natural Language Processing
+spaCy,,Natural Language Processing
+SpeechBrain,,Natural Language Processing
+SpeechRecognition,,Natural Language Processing
+SpeechT5,,Natural Language Processing
+Stanza,,Natural Language Processing
+Subword-NMT,,Natural Language Processing
+TextBlob,,Natural Language Processing
+Tokenizers,,Natural Language Processing
+TruLens,,Natural Language Processing
+Vosk,,Natural Language Processing
+wav2vec 2.0,,Natural Language Processing
+WavLM,,Natural Language Processing
+Whisper,,Natural Language Processing
+WhisperX,,Natural Language Processing
+A2A Protocol,Agent2Agent,Generative AI and LLMs
+AdaLoRA,,Generative AI and LLMs
+Adapter Tuning,,Generative AI and LLMs
+Agentic RAG,,Generative AI and LLMs
+Agno,,Generative AI and LLMs
+ALBERT,,Generative AI and LLMs
+Amazon Q,,Generative AI and LLMs
+Anthropic API,,Generative AI and LLMs
+Artificial Analysis,,Generative AI and LLMs
+AutoGen,,Generative AI and LLMs
+AutoGPT,,Generative AI and LLMs
+AWS Bedrock,,Generative AI and LLMs
+Axolotl,,Generative AI and LLMs
+Azure AI Foundry,,Generative AI and LLMs
+BabyAGI,,Generative AI and LLMs
+BART,,Generative AI and LLMs
+BGE,,Generative AI and LLMs
+BLOOM,,Generative AI and LLMs
+Claude,,Generative AI and LLMs
+Cohere API,,Generative AI and LLMs
+ColBERT,,Generative AI and LLMs
+Command R,,Generative AI and LLMs
+Constitutional AI,,Generative AI and LLMs
+Continuous Batching,,Generative AI and LLMs
+CrewAI,,Generative AI and LLMs
+DBRX,,Generative AI and LLMs
+DeBERTa,,Generative AI and LLMs
+DeepSeek,,Generative AI and LLMs
+DeepSpeed Chat,,Generative AI and LLMs
+Direct Preference Optimization,DPO,Generative AI and LLMs
+DistilBERT,,Generative AI and LLMs
+DoRA,,Generative AI and LLMs
+DSPy,,Generative AI and LLMs
+E5,,Generative AI and LLMs
+ELECTRA,,Generative AI and LLMs
+Falcon LLM,,Generative AI and LLMs
+Fine-tuning,,Generative AI and LLMs
+Fireworks AI API,,Generative AI and LLMs
+Flan-T5,,Generative AI and LLMs
+Function Calling,,Generative AI and LLMs
+G-Eval,,Generative AI and LLMs
+Gemini,,Generative AI and LLMs
+Gemma,,Generative AI and LLMs
+Google ADK,,Generative AI and LLMs
+Google Gemini API,,Generative AI and LLMs
+Google Vertex AI,,Generative AI and LLMs
+GPT,,Generative AI and LLMs
+GraphRAG,,Generative AI and LLMs
+Groq API,,Generative AI and LLMs
+Group Relative Policy Optimization,GRPO,Generative AI and LLMs
+GTE,,Generative AI and LLMs
+Guardrails AI,,Generative AI and LLMs
+Guidance,,Generative AI and LLMs
+HELM,,Generative AI and LLMs
+Hugging Face Datasets,,Generative AI and LLMs
+Hugging Face Hub,,Generative AI and LLMs
+Hybrid Search,,Generative AI and LLMs
+Instructor,,Generative AI and LLMs
+Instructor Embeddings,,Generative AI and LLMs
+Jan,,Generative AI and LLMs
+Jina Embeddings,,Generative AI and LLMs
+JSON Mode,,Generative AI and LLMs
+Knowledge Distillation,,Generative AI and LLMs
+KV Cache,,Generative AI and LLMs
+LangChain,,Generative AI and LLMs
+LangGraph,,Generative AI and LLMs
+LiteLLM,,Generative AI and LLMs
+Llama,,Generative AI and LLMs
+LLaMA-Factory,,Generative AI and LLMs
+LlamaIndex,,Generative AI and LLMs
+LLM-as-a-Judge,,Generative AI and LLMs
+LM Studio,,Generative AI and LLMs
+lm-evaluation-harness,,Generative AI and LLMs
+LocalAI,,Generative AI and LLMs
+LoRA,,Generative AI and LLMs
+Mistral,,Generative AI and LLMs
+Mistral API,,Generative AI and LLMs
+Mixtral,,Generative AI and LLMs
+Model Context Protocol,MCP,Generative AI and LLMs
+ModernBERT,,Generative AI and LLMs
+Multimodal RAG,,Generative AI and LLMs
+NeMo Evaluator,,Generative AI and LLMs
+NeMo Framework,,Generative AI and LLMs
+NeMo Guardrails,,Generative AI and LLMs
+NVIDIA NIM,,Generative AI and LLMs
+Ollama,,Generative AI and LLMs
+Open WebUI,,Generative AI and LLMs
+OpenAI Agents SDK,,Generative AI and LLMs
+OpenAI API,,Generative AI and LLMs
+OpenAI Evals,,Generative AI and LLMs
+OpenHands,,Generative AI and LLMs
+OpenRLHF,,Generative AI and LLMs
+OPT,,Generative AI and LLMs
+Outlines,,Generative AI and LLMs
+P-Tuning,,Generative AI and LLMs
+PagedAttention,,Generative AI and LLMs
+PEFT,,Generative AI and LLMs
+Phi,,Generative AI and LLMs
+Prefix Tuning,,Generative AI and LLMs
+Prompt Caching,,Generative AI and LLMs
+Prompt Engineering,,Generative AI and LLMs
+Prompt Tuning,,Generative AI and LLMs
+PydanticAI,,Generative AI and LLMs
+QLoRA,,Generative AI and LLMs
+Quantization,,Generative AI and LLMs
+Qwen,,Generative AI and LLMs
+RAG,,Generative AI and LLMs
+Reinforcement Learning from Human Feedback,RLHF,Generative AI and LLMs
+Replicate API,,Generative AI and LLMs
+Rerankers,,Generative AI and LLMs
+Retrieval-Augmented Generation,,Generative AI and LLMs
+RoBERTa,,Generative AI and LLMs
+Semantic Kernel,,Generative AI and LLMs
+Sentence Transformers,,Generative AI and LLMs
+SGLang,,Generative AI and LLMs
+Smolagents,,Generative AI and LLMs
+Speculative Decoding,,Generative AI and LLMs
+Splade,,Generative AI and LLMs
+Structured Outputs,,Generative AI and LLMs
+Supervised Fine-Tuning,SFT,Generative AI and LLMs
+T5,,Generative AI and LLMs
+TensorRT-LLM,,Generative AI and LLMs
+Text Generation Inference,TGI,Generative AI and LLMs
+Together AI API,,Generative AI and LLMs
+Tool Calling,,Generative AI and LLMs
+torchtune,,Generative AI and LLMs
+Transformers,Hugging Face Transformers,Generative AI and LLMs
+Triton Inference Server,,Generative AI and LLMs
+TRL,,Generative AI and LLMs
+TRLX,,Generative AI and LLMs
+UL2,,Generative AI and LLMs
+Unsloth,,Generative AI and LLMs
+Vector Search,,Generative AI and LLMs
+vLLM,,Generative AI and LLMs
+Albumentations,,Computer Vision
+AlphaPose,,Computer Vision
+ArcFace,,Computer Vision
+AugLy,,Computer Vision
+Augmentation,,Computer Vision
+Augmentor,,Computer Vision
+BoT-SORT,,Computer Vision
+ByteTrack,,Computer Vision
+CenterNet,,Computer Vision
+CVAT,,Computer Vision
+Datumaro,,Computer Vision
+Decord,,Computer Vision
+DeepFace,,Computer Vision
+DeepLab,,Computer Vision
+DeepLabCut,,Computer Vision
+DeepSORT,,Computer Vision
+DeepStream SDK,,Computer Vision
+Detectron2,,Computer Vision
+Detectron2 DensePose,,Computer Vision
+DETR,,Computer Vision
+DINO,,Computer Vision
+DINOv2,,Computer Vision
+docTR,,Computer Vision
+Donut,,Computer Vision
+EasyOCR,,Computer Vision
+EfficientDet,,Computer Vision
+FaceNet,,Computer Vision
+facenet-pytorch,,Computer Vision
+Faster R-CNN,,Computer Vision
+FastSAM,,Computer Vision
+FFmpeg,,Computer Vision
+FiftyOne,,Computer Vision
+Florence-2,,Computer Vision
+Grounding DINO,,Computer Vision
+GStreamer,,Computer Vision
+imgaug,,Computer Vision
+InsightFace,,Computer Vision
+Keras-OCR,,Computer Vision
+Kornia,,Computer Vision
+Label Studio,,Computer Vision
+Labelme,,Computer Vision
+LayoutLM,,Computer Vision
+LayoutLMv3,,Computer Vision
+Mask R-CNN,,Computer Vision
+Mask2Former,,Computer Vision
+Mediapipe Tasks,,Computer Vision
+MMAction2,,Computer Vision
+MMCV,,Computer Vision
+MMDetection,,Computer Vision
+MMPose,,Computer Vision
+MMPreTrain,,Computer Vision
+MMSegmentation,,Computer Vision
+MobileSAM,,Computer Vision
+MOT,,Computer Vision
+MTCNN,,Computer Vision
+Norfair,,Computer Vision
+NVIDIA DALI,,Computer Vision
+NVIDIA DeepStream,,Computer Vision
+NVIDIA Maxine,,Computer Vision
+OC-SORT,,Computer Vision
+OneFormer,,Computer Vision
+OpenCV,Open Computer Vision,Computer Vision
+OpenMMLab,,Computer Vision
+OpenPose,,Computer Vision
+PaddleDetection,,Computer Vision
+PaddleOCR,,Computer Vision
+PaddleSeg,,Computer Vision
+Pillow,PIL,Computer Vision
+PyAV,,Computer Vision
+PyTorchVideo,,Computer Vision
+R-FCN,,Computer Vision
+RetinaFace,,Computer Vision
+RetinaNet,,Computer Vision
+Roboflow,,Computer Vision
+RT-DETR,,Computer Vision
+scikit-image,,Computer Vision
+SegFormer,,Computer Vision
+Segment Anything Model,SAM,Computer Vision
+SlowFast,,Computer Vision
+SSD,,Computer Vision
+Supervision,,Computer Vision
+Surya OCR,,Computer Vision
+Tesseract OCR,,Computer Vision
+TimeSformer,,Computer Vision
+TrOCR,,Computer Vision
+U-Net,,Computer Vision
+Ultralytics,,Computer Vision
+UNet++,,Computer Vision
+VideoMAE,,Computer Vision
+YOLO,,Computer Vision
+YOLO11,,Computer Vision
+YOLOv5,,Computer Vision
+YOLOv8,,Computer Vision
+Altair,,Data Science
+Alteryx,,Data Science
+Anaconda,,Data Science
+Arize AI,,Data Science
+ArviZ,,Data Science
+Black,,Data Science
+Bokeh,,Data Science
+caret,,Data Science
+Cleanlab Studio,,Data Science
+CmdStanPy,,Data Science
+Conda,,Data Science
+cuDF,,Data Science
+Dash,,Data Science
+Dask,,Data Science
+Data.table,,Data Science
+Dataiku,,Data Science
+Deepchecks,,Data Science
+dplyr,,Data Science
+Evidently AI,,Data Science
+Fiddler AI,,Data Science
+Flake8,,Data Science
+ggplot2,,Data Science
+Google Colab,,Data Science
+Gradio,,Data Science
+Great Expectations,,Data Science
+IBM SPSS Modeler,,Data Science
+IPython,,Data Science
+isort,,Data Science
+JMP,,Data Science
+Jupyter Notebook,,Data Science
+JupyterLab,,Data Science
+Kaggle Notebooks,,Data Science
+KNIME Analytics Platform,,Data Science
+lattice,,Data Science
+lubridate,,Data Science
+Mamba,,Data Science
+Marimo,,Data Science
+MATLAB Statistics Toolbox,,Data Science
+Matplotlib,,Data Science
+Miniconda,,Data Science
+mlr3,,Data Science
+Modin,,Data Science
+mypy,,Data Science
+NumPy,,Data Science
+pandas,,Data Science
+Pandera,,Data Science
+Panel,,Data Science
+PDM,,Data Science
+pip,,Data Science
+Pipenv,,Data Science
+Plotly,,Data Science
+Poetry,,Data Science
+Polars,,Data Science
+Posit Workbench,,Data Science
+pre-commit,,Data Science
+purrr,,Data Science
+Pylint,,Data Science
+PyMC,,Data Science
+Pyright,,Data Science
+PyStan,,Data Science
+Quarto,,Data Science
+R Markdown,,Data Science
+RapidMiner Studio,,Data Science
+readr,,Data Science
+RStudio,,Data Science
+Ruff,,Data Science
+SciPy,,Data Science
+Seaborn,,Data Science
+Shiny,,Data Science
+Soda Core,,Data Science
+SPSS,,Data Science
+Stan,,Data Science
+Streamlit,,Data Science
+stringr,,Data Science
+SymPy,,Data Science
+tidymodels,,Data Science
+tidyr,,Data Science
+uv,,Data Science
+Vaex,,Data Science
+Voilà,,Data Science
+WhyLabs,,Data Science
+xarray,,Data Science
+Airbyte,,Data Engineering
+Amazon MSK,,Data Engineering
+Amundsen,,Data Engineering
+Apache Accumulo,,Data Engineering
+Apache Airflow,Airflow,Data Engineering
+Apache Arrow,,Data Engineering
+Apache Beam,Beam,Data Engineering
+Apache Flink,Flink,Data Engineering
+Apache Flume,,Data Engineering
+Apache HBase,,Data Engineering
+Apache HCatalog,,Data Engineering
+Apache Hive,,Data Engineering
+Apache Hudi,,Data Engineering
+Apache Iceberg,,Data Engineering
+Apache Kafka,Kafka,Data Engineering
+Apache NiFi,,Data Engineering
+Apache Oozie,,Data Engineering
+Apache ORC,,Data Engineering
+Apache Paimon,,Data Engineering
+Apache Parquet,,Data Engineering
+Apache Pig,,Data Engineering
+Apache Pulsar,,Data Engineering
+Apache Spark,Spark,Data Engineering
+Apache Sqoop,,Data Engineering
+Argo Workflows,,Data Engineering
+Avro,,Data Engineering
+AWS Data Pipeline,,Data Engineering
+AWS EMR,,Data Engineering
+AWS Glue,,Data Engineering
+AWS Kinesis,,Data Engineering
+Azure Data Factory,ADF,Data Engineering
+Azure Stream Analytics,,Data Engineering
+Azure Synapse Analytics,,Data Engineering
+Bytewax,,Data Engineering
+ClickHouse,,Data Engineering
+Confluent Platform,,Data Engineering
+Dagster,,Data Engineering
+Databricks,,Data Engineering
+Dataform,,Data Engineering
+DataHub,,Data Engineering
+dbt,,Data Engineering
+Debezium,,Data Engineering
+Delta Lake,,Data Engineering
+dlt,,Data Engineering
+Dremio,,Data Engineering
+DuckDB,,Data Engineering
+Elementary,,Data Engineering
+Estuary Flow,,Data Engineering
+Fivetran,,Data Engineering
+FlatBuffers,,Data Engineering
+Flink CDC,,Data Engineering
+Flyte,,Data Engineering
+Google Cloud Composer,,Data Engineering
+Google Cloud Data Fusion,,Data Engineering
+Google Cloud Dataflow,,Data Engineering
+Google Cloud Dataproc,,Data Engineering
+Google Cloud Pub/Sub,,Data Engineering
+Informatica IDMC,,Data Engineering
+Informatica PowerCenter,,Data Engineering
+Kafka Connect,,Data Engineering
+Kafka Streams,,Data Engineering
+Kestra,,Data Engineering
+Kubeflow Pipelines,KFP,Data Engineering
+Luigi,,Data Engineering
+Mage AI,,Data Engineering
+Marquez,,Data Engineering
+Materialize,,Data Engineering
+Matillion,,Data Engineering
+Meltano,,Data Engineering
+Metaflow,,Data Engineering
+Monte Carlo Data,,Data Engineering
+MotherDuck,,Data Engineering
+OpenLineage,,Data Engineering
+OpenMetadata,,Data Engineering
+Pathway,,Data Engineering
+Pentaho Data Integration,Kettle,Data Engineering
+Prefect,,Data Engineering
+Presto,,Data Engineering
+Protocol Buffers,Protobuf,Data Engineering
+PySpark,,Data Engineering
+Redpanda,,Data Engineering
+RisingWave,,Data Engineering
+Schema Registry,,Data Engineering
+Singer,,Data Engineering
+Sling,,Data Engineering
+Soda,,Data Engineering
+Spark SQL,,Data Engineering
+SQLMesh,,Data Engineering
+Starburst,,Data Engineering
+Stitch Data,,Data Engineering
+Structured Streaming,,Data Engineering
+Talend,,Data Engineering
+Thrift,,Data Engineering
+Trino,,Data Engineering
+ZenML,,Data Engineering
+Aerospike,,Databases
+AlloyDB,,Databases
+Amazon Aurora,,Databases
+Amazon Neptune,,Databases
+Amazon RDS,,Databases
+Apache Cassandra,Cassandra,Databases
+Apache Druid,,Databases
+Apache IoTDB,,Databases
+Apache Pinot,,Databases
+Apache Solr,,Databases
+ArangoDB,,Databases
+Aurora PostgreSQL,,Databases
+Azure AI Search,,Databases
+Azure SQL Database,,Databases
+Berkeley DB,,Databases
+Chroma,,Databases
+Cloud Firestore,Firestore,Databases
+CockroachDB,,Databases
+Consul KV,,Databases
+Couchbase,,Databases
+CouchDB,,Databases
+Dgraph,,Databases
+DragonflyDB,,Databases
+DynamoDB,Amazon DynamoDB,Databases
+Elasticsearch,,Databases
+etcd,,Databases
+FAISS,,Databases
+Fauna,,Databases
+Firebase Realtime Database,,Databases
+FoundationDB,,Databases
+Google Cloud SQL,,Databases
+IBM Db2,Db2,Databases
+InfluxDB,,Databases
+JanusGraph,,Databases
+KeyDB,,Databases
+LanceDB,,Databases
+LevelDB,,Databases
+LMDB,,Databases
+Manticore Search,,Databases
+MariaDB,,Databases
+Marqo,,Databases
+Meilisearch,,Databases
+Memcached,,Databases
+Memgraph,,Databases
+Microsoft SQL Server,MSSQL;SQL Server,Databases
+Milvus,,Databases
+MongoDB,,Databases
+MongoDB Atlas Vector Search,,Databases
+MySQL,,Databases
+Neo4j,,Databases
+Neon,,Databases
+OceanBase,,Databases
+OpenSearch,,Databases
+OpenTSDB,,Databases
+Oracle AI Vector Search,,Databases
+Oracle Database,Oracle DB,Databases
+OrientDB,,Databases
+pgvector,,Databases
+Pinecone,,Databases
+PlanetScale,,Databases
+PostgreSQL,Postgres,Databases
+Prometheus TSDB,,Databases
+Qdrant,,Databases
+QuestDB,,Databases
+RavenDB,,Databases
+Redis,,Databases
+Redis Vector Search,,Databases
+Riak KV,,Databases
+RocksDB,,Databases
+SAP HANA,,Databases
+ScyllaDB,,Databases
+SingleStore,,Databases
+Spanner,,Databases
+SQLite,,Databases
+Supabase Database,,Databases
+SurrealDB,,Databases
+TDengine,,Databases
+TerminusDB,,Databases
+TiDB,,Databases
+TigerGraph,,Databases
+TileDB,,Databases
+TimescaleDB,,Databases
+Typesense,,Databases
+Vald,,Databases
+Valkey,,Databases
+Vespa,,Databases
+Vespa Vector Search,,Databases
+VictoriaMetrics,,Databases
+Weaviate,,Databases
+YugabyteDB,,Databases
+Zilliz Cloud,,Databases
+Akamai Connected Cloud,,Cloud Computing
+Alibaba Cloud,,Cloud Computing
+Amazon Web Services,AWS,Cloud Computing
+Artifact Registry,,Cloud Computing
+AWS Amplify,,Cloud Computing
+AWS API Gateway,,Cloud Computing
+AWS App Runner,,Cloud Computing
+AWS Athena,,Cloud Computing
+AWS Aurora,,Cloud Computing
+AWS Batch,,Cloud Computing
+AWS CDK,,Cloud Computing
+AWS CloudFormation,,Cloud Computing
+AWS CloudFront,,Cloud Computing
+AWS CloudWatch,,Cloud Computing
+AWS Cognito,,Cloud Computing
+AWS Control Tower,,Cloud Computing
+AWS DynamoDB,,Cloud Computing
+AWS EC2,,Cloud Computing
+AWS ECS,,Cloud Computing
+AWS EKS,,Cloud Computing
+AWS Elastic Beanstalk,,Cloud Computing
+AWS ElastiCache,,Cloud Computing
+AWS EventBridge,,Cloud Computing
+AWS Fargate,,Cloud Computing
+AWS IAM,,Cloud Computing
+AWS KMS,,Cloud Computing
+AWS Lake Formation,,Cloud Computing
+AWS Lambda,,Cloud Computing
+AWS MSK,,Cloud Computing
+AWS OpenSearch Service,,Cloud Computing
+AWS Organizations,,Cloud Computing
+AWS RDS,,Cloud Computing
+AWS Redshift,,Cloud Computing
+AWS Route 53,,Cloud Computing
+AWS S3,,Cloud Computing
+AWS SageMaker,,Cloud Computing
+AWS Secrets Manager,,Cloud Computing
+AWS SNS,,Cloud Computing
+AWS SQS,,Cloud Computing
+AWS Step Functions,,Cloud Computing
+AWS Systems Manager,,Cloud Computing
+AWS VPC,,Cloud Computing
+AWS X-Ray,,Cloud Computing
+Azure API Management,,Cloud Computing
+Azure App Service,,Cloud Computing
+Azure Application Insights,,Cloud Computing
+Azure Blob Storage,,Cloud Computing
+Azure CDN,,Cloud Computing
+Azure Container Apps,,Cloud Computing
+Azure Container Registry,ACR,Cloud Computing
+Azure Cosmos DB,,Cloud Computing
+Azure Database for PostgreSQL,,Cloud Computing
+Azure Databricks,,Cloud Computing
+Azure DevOps,,Cloud Computing
+Azure Entra ID,Azure Active Directory;Azure AD,Cloud Computing
+Azure Event Hubs,,Cloud Computing
+Azure Front Door,,Cloud Computing
+Azure Functions,,Cloud Computing
+Azure Key Vault,,Cloud Computing
+Azure Kubernetes Service,AKS,Cloud Computing
+Azure Monitor,,Cloud Computing
+Azure OpenAI Service,,Cloud Computing
+Azure Service Bus,,Cloud Computing
+Azure SQL,,Cloud Computing
+Azure Storage,,Cloud Computing
+Azure Synapse,,Cloud Computing
+Azure Virtual Machines,,Cloud Computing
+Azure Virtual Network,VNet,Cloud Computing
+BigQuery,,Cloud Computing
+Bigtable,,Cloud Computing
+Cloud Composer,,Cloud Computing
+Cloud Spanner,,Cloud Computing
+Cloud SQL,,Cloud Computing
+Cloudflare,,Cloud Computing
+Cloudflare Pages,,Cloud Computing
+Cloudflare R2,,Cloud Computing
+Cloudflare Workers,,Cloud Computing
+Dataflow,,Cloud Computing
+Dataproc,,Cloud Computing
+DigitalOcean,,Cloud Computing
+Firebase,,Cloud Computing
+Firestore,,Cloud Computing
+Gemini API,,Cloud Computing
+Google App Engine,,Cloud Computing
+Google Cloud Armor,,Cloud Computing
+Google Cloud Build,,Cloud Computing
+Google Cloud CDN,,Cloud Computing
+Google Cloud Deploy,,Cloud Computing
+Google Cloud Functions,,Cloud Computing
+Google Cloud IAM,,Cloud Computing
+Google Cloud Load Balancing,,Cloud Computing
+Google Cloud Logging,,Cloud Computing
+Google Cloud Monitoring,,Cloud Computing
+Google Cloud Platform,GCP,Cloud Computing
+Google Cloud Run,,Cloud Computing
+Google Cloud Storage,GCS,Cloud Computing
+Google Compute Engine,GCE,Cloud Computing
+Google Kubernetes Engine,GKE,Cloud Computing
+Google Secret Manager,,Cloud Computing
+Hetzner Cloud,,Cloud Computing
+Huawei Cloud,,Cloud Computing
+IBM Cloud,,Cloud Computing
+Linode,,Cloud Computing
+Microsoft Azure,Azure,Cloud Computing
+Oracle Cloud Infrastructure,OCI,Cloud Computing
+OVHcloud,,Cloud Computing
+Pub/Sub,,Cloud Computing
+Tencent Cloud,,Cloud Computing
+Vertex AI,,Cloud Computing
+Vultr,,Cloud Computing
+Alertmanager,,DevOps
+Ansible,,DevOps
+Apache APISIX,,DevOps
+Apache HTTP Server,Apache httpd,DevOps
+Argo CD,ArgoCD,DevOps
+Argo Rollouts,,DevOps
+ARM Templates,,DevOps
+AWS CodeBuild,,DevOps
+AWS CodePipeline,,DevOps
+Azure Bicep,,DevOps
+Azure Pipelines,,DevOps
+Bamboo,,DevOps
+Beats,,DevOps
+Blackbox Exporter,,DevOps
+Boundary,,DevOps
+Buildah,,DevOps
+Buildkite,,DevOps
+Caddy,,DevOps
+cAdvisor,,DevOps
+CFEngine,,DevOps
+Checkov,,DevOps
+Chef,,DevOps
+Chronosphere,,DevOps
+CircleCI,,DevOps
+Concourse CI,,DevOps
+Consul,,DevOps
+Consul Service Mesh,,DevOps
+containerd,,DevOps
+CRI-O,,DevOps
+Crossplane,,DevOps
+Dagger,,DevOps
+Datadog,,DevOps
+Docker,,DevOps
+Docker Compose,,DevOps
+Drone CI,,DevOps
+Dynatrace,,DevOps
+Earthly,,DevOps
+Elastic Stack,ELK Stack,DevOps
+Envoy Gateway,,DevOps
+Envoy Proxy,,DevOps
+Filebeat,,DevOps
+Fluent Bit,,DevOps
+Fluentd,,DevOps
+Flux CD,Flux,DevOps
+GitHub Actions,,DevOps
+GitLab CI/CD,,DevOps
+GitLab Runner,,DevOps
+GoCD,,DevOps
+Grafana,,DevOps
+Grype,,DevOps
+HAProxy,,DevOps
+Harbor,,DevOps
+Harness,,DevOps
+Honeycomb,,DevOps
+IIS,,DevOps
+Infracost,,DevOps
+Istio,,DevOps
+Jaeger,,DevOps
+Jenkins,,DevOps
+JFrog Artifactory,,DevOps
+Just,,DevOps
+K9s,,DevOps
+Kong Gateway,,DevOps
+Kubernetes,K8s,DevOps
+Kustomize,,DevOps
+Lens Kubernetes IDE,,DevOps
+Linkerd,,DevOps
+Logstash,,DevOps
+Loki,,DevOps
+LXC,,DevOps
+LXD,,DevOps
+Make,,DevOps
+Mimir,,DevOps
+New Relic,,DevOps
+Nexus Repository,,DevOps
+NGINX,,DevOps
+Node Exporter,,DevOps
+Nomad,,DevOps
+Octopus Deploy,,DevOps
+OpenShift,,DevOps
+OpenStack,,DevOps
+OpenTelemetry,,DevOps
+OpenTofu,,DevOps
+Opsgenie,,DevOps
+Packer,,DevOps
+PagerDuty,,DevOps
+Podman,,DevOps
+Portainer,,DevOps
+Prometheus,,DevOps
+Proxmox VE,,DevOps
+Pulumi,,DevOps
+Puppet,,DevOps
+Rancher,,DevOps
+SaltStack,,DevOps
+Sentry,,DevOps
+Sonatype Nexus,,DevOps
+Spinnaker,,DevOps
+Splunk,,DevOps
+Syft,,DevOps
+Taskfile,,DevOps
+TeamCity,,DevOps
+Tekton,,DevOps
+Tempo,,DevOps
+Terraform,,DevOps
+Terragrunt,,DevOps
+Terrascan,,DevOps
+tfsec,,DevOps
+Thanos,,DevOps
+Traefik,,DevOps
+Travis CI,,DevOps
+Trivy,,DevOps
+Tyk,,DevOps
+Vagrant,,DevOps
+Vault,,DevOps
+Vector,,DevOps
+VirtualBox,,DevOps
+VMware vSphere,,DevOps
+werf,,DevOps
+Woodpecker CI,,DevOps
+Zipkin,,DevOps
+A/B Testing for ML,,MLOps
+Aim,,MLOps
+Amazon SageMaker Model Registry,,MLOps
+Amazon SageMaker Pipelines,,MLOps
+Aporia,,MLOps
+Azure Machine Learning Pipelines,,MLOps
+Azure ML Model Registry,,MLOps
+BASICS,,MLOps
+Bazel,,MLOps
+BentoML Model Store,,MLOps
+Buck2,,MLOps
+Canary Deployment,,MLOps
+ClearML,,MLOps
+CMake,,MLOps
+CML,,MLOps
+Comet ML,,MLOps
+Concept Drift Detection,,MLOps
+Conda-Pack,,MLOps
+Cortex,,MLOps
+DagsHub,,MLOps
+Data Drift Detection,,MLOps
+Databricks Feature Store,,MLOps
+Datasheets for Datasets,,MLOps
+Docker Model Runner,,MLOps
+DVC,Data Version Control,MLOps
+Feast,,MLOps
+Giskard,,MLOps
+Git LFS,,MLOps
+Guild,,MLOps
+Guild AI,,MLOps
+Hopsworks,,MLOps
+Iguazio,,MLOps
+KServe,,MLOps
+Kubeflow,,MLOps
+LakeFS,,MLOps
+MLflow,,MLOps
+MLRun,,MLOps
+MLServer,,MLOps
+Model Cards,,MLOps
+Model Compression,,MLOps
+Model Deployment,,MLOps
+Model Explainability,,MLOps
+Model Governance,,MLOps
+Model Lineage,,MLOps
+Model Monitoring,,MLOps
+Model Pruning,,MLOps
+Model Quantization,,MLOps
+Model Registry,,MLOps
+Model Serving,,MLOps
+Model Validation,,MLOps
+ModelDB,,MLOps
+NannyML,,MLOps
+Neptune.ai,,MLOps
+Ninja,,MLOps
+NVIDIA TensorRT,,MLOps
+OpenLLMetry,,MLOps
+Pachyderm,,MLOps
+Phoenix,,MLOps
+Ray Serve,,MLOps
+SageMaker Feature Store,,MLOps
+Seldon Core,,MLOps
+Shadow Deployment,,MLOps
+Superwise,,MLOps
+Tecton,,MLOps
+TorchCompile,,MLOps
+TorchInductor,,MLOps
+Vertex AI Feature Store,,MLOps
+Vertex AI Model Registry,,MLOps
+Vertex AI Pipelines,,MLOps
+Weights & Biases,WandB;W&B,MLOps
+Alluxio,,Big Data
+Amazon Athena,,Big Data
+Amazon EMR,,Big Data
+Amazon Kinesis,,Big Data
+Amazon Redshift,,Big Data
+Apache Avro,,Big Data
+Apache BookKeeper,,Big Data
+Apache Doris,,Big Data
+Apache Drill,,Big Data
+Apache Giraph,,Big Data
+Apache Hadoop,Hadoop,Big Data
+Apache Heron,,Big Data
+Apache Impala,,Big Data
+Apache Kudu,,Big Data
+Apache Lucene,,Big Data
+Apache Mahout,,Big Data
+Apache Ozone,,Big Data
+Apache Samza,,Big Data
+Apache Storm,,Big Data
+Apache Tez,,Big Data
+Apache ZooKeeper,,Big Data
+Azure HDInsight,,Big Data
+Ceph,,Big Data
+Confluent,,Big Data
+Exasol,,Big Data
+Firebolt,,Big Data
+GlusterFS,,Big Data
+Google BigQuery,,Big Data
+Google Dataflow,,Big Data
+Google Dataproc,,Big Data
+Greenplum,,Big Data
+Hadoop Common,,Big Data
+Hadoop MapReduce,,Big Data
+Hadoop Ozone,,Big Data
+Hadoop Streaming,,Big Data
+Hadoop YARN,,Big Data
+HDFS,Hadoop Distributed File System,Big Data
+JuiceFS,,Big Data
+ksqlDB,,Big Data
+Lustre,,Big Data
+MapReduce,,Big Data
+MinIO,,Big Data
+Protobuf,,Big Data
+SeaweedFS,,Big Data
+Snowflake,,Big Data
+StarRocks,,Big Data
+Teradata Vantage,,Big Data
+Vertica,,Big Data
+WarpStream,,Big Data
+YARN,,Big Data
+Amazon QuickSight,,Data Visualization
+amCharts,,Data Visualization
+AnyChart,,Data Visualization
+Apache ECharts,,Data Visualization
+Apache Superset,,Data Visualization
+ApexCharts,,Data Visualization
+ArcGIS,,Data Visualization
+Chart.js,,Data Visualization
+Cytoscape.js,,Data Visualization
+D3.js,D3,Data Visualization
+deck.gl,,Data Visualization
+Domo,,Data Visualization
+ECharts,,Data Visualization
+Evidence,,Data Visualization
+Folium,,Data Visualization
+FusionCharts,,Data Visualization
+GeoPandas,,Data Visualization
+Google Charts,,Data Visualization
+Graphviz,,Data Visualization
+Hex,,Data Visualization
+Highcharts,,Data Visualization
+Holistics,,Data Visualization
+IBM Cognos Analytics,,Data Visualization
+Kepler.gl,,Data Visualization
+Kibana,,Data Visualization
+Leaflet,,Data Visualization
+Lightdash,,Data Visualization
+Looker,,Data Visualization
+Looker Studio,Google Data Studio,Data Visualization
+Mapbox GL JS,,Data Visualization
+Mermaid,,Data Visualization
+Metabase,,Data Visualization
+Microsoft Power BI,Power BI,Data Visualization
+MicroStrategy,,Data Visualization
+Mode Analytics,,Data Visualization
+Nivo,,Data Visualization
+Observable,,Data Visualization
+Observable Plot,,Data Visualization
+OpenLayers,,Data Visualization
+Oracle Analytics Cloud,,Data Visualization
+Preset,,Data Visualization
+PyDeck,,Data Visualization
+QGIS,,Data Visualization
+Qlik Sense,,Data Visualization
+QlikView,,Data Visualization
+R Shiny,,Data Visualization
+Recharts,,Data Visualization
+Redash,,Data Visualization
+SAP Analytics Cloud,,Data Visualization
+SAP BusinessObjects,,Data Visualization
+SAS Visual Analytics,,Data Visualization
+Shiny for Python,,Data Visualization
+Sigma Computing,,Data Visualization
+Sigma.js,,Data Visualization
+Sisense,,Data Visualization
+Tableau,,Data Visualization
+ThoughtSpot,,Data Visualization
+TIBCO Spotfire,,Data Visualization
+Vega,,Data Visualization
+Vega-Lite,,Data Visualization
+Victory,,Data Visualization
+Visx,,Data Visualization
+Yellowfin BI,,Data Visualization
+Android Studio,,Software Engineering
+Apache Thrift,,Software Engineering
+AsyncAPI,,Software Engineering
+Azure Repos,,Software Engineering
+Backstage,,Software Engineering
+Bazaar,,Software Engineering
+Bitbucket,,Software Engineering
+BPMN,,Software Engineering
+C4 Model,,Software Engineering
+Changesets,,Software Engineering
+Clean Architecture,,Software Engineering
+CLion,,Software Engineering
+CodeQL,,Software Engineering
+Conventional Commits,,Software Engineering
+Cortex Developer Portal,,Software Engineering
+CQRS,,Software Engineering
+Cursor,,Software Engineering
+Debug Adapter Protocol,DAP,Software Engineering
+Dependabot,,Software Engineering
+Design Patterns,,Software Engineering
+DocFX,,Software Engineering
+Domain-Driven Design,DDD,Software Engineering
+Doxygen,,Software Engineering
+DRY Principle,DRY,Software Engineering
+Eclipse IDE,,Software Engineering
+EditorConfig,,Software Engineering
+Emacs,,Software Engineering
+ESLint,,Software Engineering
+Event Sourcing,,Software Engineering
+Event-Driven Architecture,EDA,Software Engineering
+Fleet IDE,,Software Engineering
+Forgejo,,Software Engineering
+Fossil SCM,,Software Engineering
+Git,,Software Engineering
+Git Flow,,Software Engineering
+Gitea,,Software Engineering
+GitHub,,Software Engineering
+GitLab,,Software Engineering
+GoLand,,Software Engineering
+GraphQL,,Software Engineering
+gRPC,,Software Engineering
+Helix Editor,,Software Engineering
+Hexagonal Architecture,,Software Engineering
+IntelliJ IDEA,,Software Engineering
+Javadoc,,Software Engineering
+JetBrains Toolbox,,Software Engineering
+JSON Schema,,Software Engineering
+Jujutsu,,Software Engineering
+Keep a Changelog,,Software Engineering
+KISS Principle,KISS,Software Engineering
+Language Server Protocol,LSP,Software Engineering
+Layered Architecture,,Software Engineering
+Mend,,Software Engineering
+Mercurial,Hg,Software Engineering
+Microservices Architecture,,Software Engineering
+MkDocs,,Software Engineering
+Modular Monolith,,Software Engineering
+Monorepo,,Software Engineering
+Neovim,,Software Engineering
+NetBeans,,Software Engineering
+Onion Architecture,,Software Engineering
+OpenAPI,,Software Engineering
+Outbox Pattern,,Software Engineering
+Perforce Helix Core,,Software Engineering
+Pijul,,Software Engineering
+PlantUML,,Software Engineering
+Plastic SCM,,Software Engineering
+Polyrepo,,Software Engineering
+Port,,Software Engineering
+Prettier,,Software Engineering
+Protocol Design,,Software Engineering
+PyCharm,,Software Engineering
+Pydoc,,Software Engineering
+Redocly,,Software Engineering
+Release Please,,Software Engineering
+Renovate,,Software Engineering
+REST Architecture,,Software Engineering
+Rider,,Software Engineering
+Roadie,,Software Engineering
+Saga Pattern,,Software Engineering
+Semantic Versioning,SemVer,Software Engineering
+Semgrep,,Software Engineering
+Service-Oriented Architecture,SOA,Software Engineering
+Snyk,,Software Engineering
+SOLID Principles,SOLID,Software Engineering
+SonarCloud,,Software Engineering
+SonarQube,,Software Engineering
+Sphinx,,Software Engineering
+Stoplight,,Software Engineering
+Strangler Fig Pattern,,Software Engineering
+Structurizr,,Software Engineering
+Subversion,SVN,Software Engineering
+Swagger,,Software Engineering
+SysML,,Software Engineering
+Trunk-Based Development,,Software Engineering
+Twelve-Factor App,,Software Engineering
+Typedoc,,Software Engineering
+UML,,Software Engineering
+Vim,,Software Engineering
+Visual Studio,,Software Engineering
+Visual Studio Code,VS Code;Code,Software Engineering
+WebStorm,,Software Engineering
+Xcode,,Software Engineering
+YAGNI,,Software Engineering
+Zed Editor,,Software Engineering
+AFL++,,Testing and Automation
+Allure Report,,Testing and Automation
+Apache JMeter,,Testing and Automation
+Appium,,Testing and Automation
+Applitools,,Testing and Automation
+Artillery,,Testing and Automation
+axe-core,,Testing and Automation
+Behave,,Testing and Automation
+BenchmarkDotNet,,Testing and Automation
+bombardier,,Testing and Automation
+BrowserStack,,Testing and Automation
+Bruno API Client,,Testing and Automation
+Burp Suite,,Testing and Automation
+Chai,,Testing and Automation
+CodeceptJS,,Testing and Automation
+Cosmic Ray,,Testing and Automation
+Cucumber,,Testing and Automation
+Cypress,,Testing and Automation
+Detox,,Testing and Automation
+Dredd,,Testing and Automation
+Espresso,,Testing and Automation
+Gatling,,Testing and Automation
+hey,,Testing and Automation
+Honggfuzz,,Testing and Automation
+Hoverfly,,Testing and Automation
+Hypothesis,,Testing and Automation
+Insomnia,,Testing and Automation
+Jasmine,,Testing and Automation
+Jazzer,,Testing and Automation
+Jest,,Testing and Automation
+JMH,,Testing and Automation
+jqwik,,Testing and Automation
+k6,,Testing and Automation
+Karate DSL,,Testing and Automation
+Karma,,Testing and Automation
+Kotest,,Testing and Automation
+LambdaTest,,Testing and Automation
+Lettuce,,Testing and Automation
+libFuzzer,,Testing and Automation
+Lighthouse,,Testing and Automation
+LoadRunner,,Testing and Automation
+Locust,,Testing and Automation
+Maestro,,Testing and Automation
+Minitest,,Testing and Automation
+Mocha,,Testing and Automation
+MockServer,,Testing and Automation
+Mountebank,,Testing and Automation
+Mutation Testing,,Testing and Automation
+mutmut,,Testing and Automation
+NeoLoad,,Testing and Automation
+Newman,,Testing and Automation
+Nightwatch.js,,Testing and Automation
+nose2,,Testing and Automation
+nox,,Testing and Automation
+OSS-Fuzz,,Testing and Automation
+OWASP ZAP,,Testing and Automation
+Pa11y,,Testing and Automation
+Pact,,Testing and Automation
+PactFlow,,Testing and Automation
+Percy,,Testing and Automation
+PIT Mutation Testing,,Testing and Automation
+Playwright,,Testing and Automation
+Postman,,Testing and Automation
+Prism,,Testing and Automation
+Property-Based Testing,,Testing and Automation
+Puppeteer,,Testing and Automation
+pytest,,Testing and Automation
+pytest-benchmark,,Testing and Automation
+qTest,,Testing and Automation
+QuickCheck,,Testing and Automation
+ReportPortal,,Testing and Automation
+REST Assured,,Testing and Automation
+Robot Framework,,Testing and Automation
+RSpec,,Testing and Automation
+Sauce Labs,,Testing and Automation
+ScalaCheck,,Testing and Automation
+Schemathesis,,Testing and Automation
+Selenium,,Testing and Automation
+Stryker,,Testing and Automation
+TestCafe,,Testing and Automation
+TestingBot,,Testing and Automation
+TestLink,,Testing and Automation
+TestRail,,Testing and Automation
+tox,,Testing and Automation
+Tsung,,Testing and Automation
+unittest,,Testing and Automation
+Vegeta,,Testing and Automation
+Vitest,,Testing and Automation
+WAVE,,Testing and Automation
+WebdriverIO,,Testing and Automation
+WireMock,,Testing and Automation
+wrk,,Testing and Automation
+XCTest,,Testing and Automation
+XCUITest,,Testing and Automation
+Xray Test Management,,Testing and Automation
+Zephyr,,Testing and Automation
+Active Directory,,Cybersecurity
+age encryption,,Cybersecurity
+Aircrack-ng,,Cybersecurity
+ArcSight,,Cybersecurity
+Bettercap,,Cybersecurity
+BloodHound,,Cybersecurity
+Caldera,,Cybersecurity
+CASB,,Cybersecurity
+CIS Benchmarks,,Cybersecurity
+CIS Controls,,Cybersecurity
+Cobalt Strike,,Cybersecurity
+Core Impact,,Cybersecurity
+Cortex XSOAR,,Cybersecurity
+CrowdStrike Falcon,,Cybersecurity
+CVE,,Cybersecurity
+CVSS,,Cybersecurity
+CWE,,Cybersecurity
+DKIM,,Cybersecurity
+DLP,,Cybersecurity
+DMARC,,Cybersecurity
+DNSSEC,,Cybersecurity
+Elastic Security,,Cybersecurity
+Entra ID,,Cybersecurity
+Ettercap,,Cybersecurity
+FedRAMP,,Cybersecurity
+FIDO2,,Cybersecurity
+FIPS 140-3,,Cybersecurity
+GDPR,,Cybersecurity
+GnuPG,GPG,Cybersecurity
+Greenbone,,Cybersecurity
+Hashcat,,Cybersecurity
+HashiCorp Vault,,Cybersecurity
+HIPAA Security Rule,,Cybersecurity
+Hydra,,Cybersecurity
+IAM,,Cybersecurity
+IBM QRadar,,Cybersecurity
+Impacket,,Cybersecurity
+IPsec,,Cybersecurity
+ISO/IEC 27001,,Cybersecurity
+John the Ripper,,Cybersecurity
+Kerberos,,Cybersecurity
+Kismet,,Cybersecurity
+LDAP,,Cybersecurity
+libsodium,,Cybersecurity
+Metasploit Framework,,Cybersecurity
+MFA,,Cybersecurity
+Microsoft Defender for Endpoint,,Cybersecurity
+Microsoft Sentinel,,Cybersecurity
+Mimecast,,Cybersecurity
+Mimikatz,,Cybersecurity
+MISP,,Cybersecurity
+MITRE ATT&CK,,Cybersecurity
+MITRE D3FEND,,Cybersecurity
+Nikto,,Cybersecurity
+NIST Cybersecurity Framework,NIST CSF,Cybersecurity
+Nmap,,Cybersecurity
+Nuclei,,Cybersecurity
+OAuth 2.0,,Cybersecurity
+OpenCTI,,Cybersecurity
+OpenID Connect,OIDC,Cybersecurity
+OpenSSL,,Cybersecurity
+OpenVAS,,Cybersecurity
+OpenVPN,,Cybersecurity
+OSSEC,,Cybersecurity
+OWASP,,Cybersecurity
+OWASP ASVS,,Cybersecurity
+OWASP SAMM,,Cybersecurity
+OWASP Top 10,,Cybersecurity
+Palo Alto Cortex XDR,,Cybersecurity
+PAM,,Cybersecurity
+PCI DSS,,Cybersecurity
+Phishing Simulation,,Cybersecurity
+Proofpoint,,Cybersecurity
+Qualys VMDR,,Cybersecurity
+Rapid7 InsightVM,,Cybersecurity
+Responder,,Cybersecurity
+SAML,,Cybersecurity
+SANS,,Cybersecurity
+SASE,,Cybersecurity
+Security Onion,,Cybersecurity
+SentinelOne,,Cybersecurity
+Shuffle SOAR,,Cybersecurity
+Sigma Rules,,Cybersecurity
+Sliver,,Cybersecurity
+Snort,,Cybersecurity
+SOC 2,,Cybersecurity
+Sophos Intercept X,,Cybersecurity
+SOPS,,Cybersecurity
+SPF,,Cybersecurity
+Splunk Enterprise Security,,Cybersecurity
+SSL,,Cybersecurity
+SSO,,Cybersecurity
+STIG,,Cybersecurity
+STIX,,Cybersecurity
+Suricata,,Cybersecurity
+Tailscale,,Cybersecurity
+TAXII,,Cybersecurity
+tcpdump,,Cybersecurity
+Tenable Nessus,,Cybersecurity
+TheHive,,Cybersecurity
+TLS,,Cybersecurity
+Wazuh,,Cybersecurity
+WebAuthn,,Cybersecurity
+WireGuard,,Cybersecurity
+Wireshark,,Cybersecurity
+YARA,,Cybersecurity
+Zeek,,Cybersecurity
+Zero Trust,,Cybersecurity
+AIX,,Operating Systems
+AlmaLinux,,Operating Systems
+Alpine Linux,,Operating Systems
+Amazon Linux,,Operating Systems
+Android,,Operating Systems
+Arch Linux,,Operating Systems
+bhyve,,Operating Systems
+CentOS Stream,,Operating Systems
+ChromeOS,,Operating Systems
+Contiki-NG,,Operating Systems
+Debian,,Operating Systems
+DragonFly BSD,,Operating Systems
+eCos,,Operating Systems
+ESXi,,Operating Systems
+Fedora,,Operating Systems
+Firecracker,,Operating Systems
+FreeBSD,,Operating Systems
+FreeRTOS,,Operating Systems
+Gentoo,,Operating Systems
+gVisor,,Operating Systems
+HP-UX,,Operating Systems
+Hyper-V,,Operating Systems
+illumos,,Operating Systems
+Integrity RTOS,,Operating Systems
+iOS,,Operating Systems
+iPadOS,,Operating Systems
+Kali Linux,,Operating Systems
+KVM,,Operating Systems
+Linux,,Operating Systems
+macOS,,Operating Systems
+Manjaro,,Operating Systems
+NetBSD,,Operating Systems
+NixOS,,Operating Systems
+NuttX,,Operating Systems
+OpenBSD,,Operating Systems
+openSUSE,,Operating Systems
+OpenWrt,,Operating Systems
+OPNsense,,Operating Systems
+Oracle Linux,,Operating Systems
+Parallels Desktop,,Operating Systems
+Parrot OS,,Operating Systems
+pfSense,,Operating Systems
+QNX,,Operating Systems
+Red Hat Enterprise Linux,RHEL,Operating Systems
+RIOT OS,,Operating Systems
+Rocky Linux,,Operating Systems
+RouterOS,,Operating Systems
+RTEMS,,Operating Systems
+Solaris,,Operating Systems
+SUSE Linux Enterprise Server,SLES,Operating Systems
+ThreadX,,Operating Systems
+Ubuntu,,Operating Systems
+UTM,,Operating Systems
+VMware Workstation,,Operating Systems
+VxWorks,,Operating Systems
+VyOS,,Operating Systems
+Windows,,Operating Systems
+Windows 10,,Operating Systems
+Windows 11,,Operating Systems
+Windows Server,,Operating Systems
+Windows Subsystem for Linux,WSL,Operating Systems
+Xen,,Operating Systems
+z/OS,,Operating Systems
+Zephyr RTOS,,Operating Systems
+Bitbucket Data Center,,Version Control
+Cherry-Picking,,Version Control
+Commitizen,,Version Control
+Commitlint,,Version Control
+Fork Git Client,,Version Control
+Fossil,,Version Control
+Gerrit,,Version Control
+Git Annex,,Version Control
+Git Extensions,,Version Control
+git-cliff,,Version Control
+git-svn,,Version Control
+GitHub CLI,gh,Version Control
+GitHub Enterprise,,Version Control
+GitHub Flow,,Version Control
+GitKraken,,Version Control
+GitLab CLI,glab,Version Control
+GitLab Flow,,Version Control
+GitLab Self-Managed,,Version Control
+GitVersion,,Version Control
+GPG Commit Signing,,Version Control
+Hub CLI,,Version Control
+Interactive Rebase,,Version Control
+lazygit,,Version Control
+Merging,,Version Control
+Perforce P4,,Version Control
+Phabricator,,Version Control
+Rebasing,,Version Control
+Release Branching,,Version Control
+Review Board,,Version Control
+Semantic Release,,Version Control
+Signed Commits,,Version Control
+SourceHut,,Version Control
+Sourcetree,,Version Control
+tig,,Version Control
+TortoiseGit,,Version Control
+TortoiseSVN,,Version Control
+Tower Git Client,,Version Control
+Towncrier,,Version Control
+802.1X,,APIs and Networking
+AMQP,,APIs and Networking
+Apache Kafka Protocol,,APIs and Networking
+API Blueprint,,APIs and Networking
+Apigee,,APIs and Networking
+ARP,,APIs and Networking
+BGP,,APIs and Networking
+Bluetooth,,APIs and Networking
+Bluetooth Low Energy,BLE,APIs and Networking
+Bruno,,APIs and Networking
+CAN bus,,APIs and Networking
+CoAP,,APIs and Networking
+DDS,,APIs and Networking
+DHCP,,APIs and Networking
+DNS,,APIs and Networking
+EIGRP,,APIs and Networking
+Envoy,,APIs and Networking
+Ethernet,,APIs and Networking
+FTP,,APIs and Networking
+FTPS,,APIs and Networking
+Google Apigee,,APIs and Networking
+Gravitee,,APIs and Networking
+HLS,,APIs and Networking
+Hoppscotch,,APIs and Networking
+HTTP,,APIs and Networking
+HTTP/2,,APIs and Networking
+HTTP/3,,APIs and Networking
+HTTPS,,APIs and Networking
+ICMP,,APIs and Networking
+IMAP,,APIs and Networking
+IP,,APIs and Networking
+IPv4,,APIs and Networking
+IPv6,,APIs and Networking
+IS-IS,,APIs and Networking
+JSON API,,APIs and Networking
+JSON-RPC,,APIs and Networking
+Kong,,APIs and Networking
+Krakend,,APIs and Networking
+LIN bus,,APIs and Networking
+Matter Protocol,,APIs and Networking
+Modbus,,APIs and Networking
+MPEG-DASH,,APIs and Networking
+MPLS,,APIs and Networking
+MQTT,,APIs and Networking
+MuleSoft Anypoint Platform,,APIs and Networking
+NAT,,APIs and Networking
+Netty,,APIs and Networking
+Netty HTTP,,APIs and Networking
+Netty.io,,APIs and Networking
+NTP,,APIs and Networking
+OData,,APIs and Networking
+OPC UA,,APIs and Networking
+OSPF,,APIs and Networking
+PAT,,APIs and Networking
+POP3,,APIs and Networking
+QUIC,,APIs and Networking
+RADIUS,,APIs and Networking
+RAML,,APIs and Networking
+ReadyAPI,,APIs and Networking
+REST API,REST,APIs and Networking
+RIP,,APIs and Networking
+RTP,,APIs and Networking
+RTSP,,APIs and Networking
+SD-WAN,,APIs and Networking
+Server-Sent Events,SSE,APIs and Networking
+SFTP,,APIs and Networking
+SIP,,APIs and Networking
+SMTP,,APIs and Networking
+SNMP,,APIs and Networking
+SOAP,,APIs and Networking
+SoapUI,,APIs and Networking
+SOME/IP,,APIs and Networking
+SRT,,APIs and Networking
+SSH,,APIs and Networking
+TACACS+,,APIs and Networking
+TCP,,APIs and Networking
+Thread Networking,,APIs and Networking
+UDP,,APIs and Networking
+VLAN,,APIs and Networking
+VXLAN,,APIs and Networking
+WebRTC,,APIs and Networking
+WebSocket,,APIs and Networking
+WebTransport,,APIs and Networking
+Wi-Fi,,APIs and Networking
+WSDL,,APIs and Networking
+WSO2 API Manager,,APIs and Networking
+XML-RPC,,APIs and Networking
+Z-Wave,,APIs and Networking
+Zigbee,,APIs and Networking
