@@ -1,10 +1,23 @@
 
+from ml_engine.preprocessing.skill_normalizer import normalize_skills
+
+
 def extract_projects(text):
 
     projects = []
+    lines = text.splitlines()
+
+    inside_projects = False
     current_project = None
 
-    lines = text.splitlines()
+    section_headings = [
+        "research publication",
+        "education",
+        "experience",
+        "work experience",
+        "certifications",
+        "achievements"
+    ]
 
     for line in lines:
 
@@ -13,57 +26,66 @@ def extract_projects(text):
         if not line:
             continue
 
-        # Identify project name
-        if line.startswith("PROJECTS"):
+        # Start project section
+        if line.upper() == "PROJECTS":
+            inside_projects = True
             continue
 
-        if line.startswith("Technologies:"):
-            if current_project:
-                current_project["technologies"] = [
-                    skill.strip()
-                    for skill in line.split(":", 1)[1].split(",")
-                ]
+        # Stop at next section
+        if inside_projects and line.lower() in section_headings:
+            break
 
-        elif line.startswith("GitHub:"):
-            if current_project:
-                current_project["github"] = line.split(":", 1)[1].strip()
+        if not inside_projects:
+            continue
 
-        elif current_project is None or (
-            current_project["description"] and
-            current_project["technologies"] is not None
-        ):
+        # Detect numbered project headings
+        if line[0].isdigit() and "." in line:
+
             current_project = {
-                "project_name": line,
+                "project_name": line.split(".", 1)[1].strip(),
                 "description": "",
-                "technologies": None,
+                "technologies": [],
                 "github": None
             }
 
             projects.append(current_project)
 
         elif current_project:
+
             if current_project["description"]:
                 current_project["description"] += " " + line
             else:
                 current_project["description"] = line
 
+    # Extract technologies from each project description
+    for project in projects:
+
+        project["technologies"] = normalize_skills(
+            project["project_name"] + " " + project["description"]
+        )
+
     return projects
 
 
 # Testing
-resume_text = """
-PROJECTS
+if __name__ == "__main__":
 
-JobFit AI
-An intelligent recruitment platform that analyzes resumes.
-Technologies: Python, Django, spaCy, PostgreSQL
-GitHub: github.com/example/jobfit
+    resume_text = """
+    PROJECTS
 
-Traffic Detection System
-Detects vehicles using YOLO and OpenCV.
-Technologies: Python, YOLO, OpenCV
-"""
+    1. AI-Powered Road Traffic Intelligence System
+    Built a YOLO11n vehicle detection pipeline.
+    Integrated ByteTrack.
+    Developed a Streamlit dashboard using Python and OpenCV.
 
-result = extract_projects(resume_text)
+    2. Industrial Vision Intelligence System
+    Developed an anomaly detection system using ResNet18 and PyTorch.
 
-print(result)
+    RESEARCH PUBLICATION
+    AI-Based Plant Disease Detection
+    """
+
+    result = extract_projects(resume_text)
+
+    for project in result:
+        print(project)

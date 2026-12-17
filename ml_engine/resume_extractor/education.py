@@ -15,40 +15,62 @@ def extract_education(text):
 
         line = line.strip()
 
-        # Degree extraction
-        if "B.Tech" in line or "B.E." in line:
+        if not line:
+            continue
+
+        lower_line = line.lower()
+
+        # 1. Extract degree and field
+        if any(degree in lower_line for degree in [
+            "b.tech", "b.e.", "b.e ", "m.tech", "m.e."
+        ]):
+
             education_info["degree"] = line
 
-        elif "M.Tech" in line or "M.E." in line:
-            education_info["degree"] = line
+            if "—" in line:
+                education_info["field"] = line.split("—", 1)[1].strip()
 
-        # College extraction
-        if "University" in line or "College" in line:
-            education_info["college"] = line
+            elif " in " in lower_line:
+                education_info["field"] = line.split(" in ", 1)[1].strip()
 
-        # Graduation year
-        for word in line.split():
-            if word.isdigit() and len(word) == 4:
-                if 2000 <= int(word) <= 2035:
-                    education_info["graduation_year"] = word
+        # 2. Extract college name
+        if "university" in lower_line or "college" in lower_line:
 
-        # CGPA extraction
-        if "CGPA:" in line.upper():
-            education_info["cgpa"] = line.split(":")[-1].strip()
+            college = line.split("|")[0].strip()
+
+            education_info["college"] = college
+
+        # 3. Extract graduation year
+        if any(char.isdigit() for char in line):
+
+            for word in line.replace("–", " ").replace("-", " ").split():
+
+                if word.isdigit() and len(word) == 4:
+
+                    year = int(word)
+
+                    if 2000 <= year <= 2035:
+                        education_info["graduation_year"] = word
+
+        # 4. Extract CGPA
+        if "cgpa" in lower_line:
+
+            if ":" in line:
+                education_info["cgpa"] = line.split(":", 1)[1].strip()
 
     return education_info
 
 
 # Testing
-resume_text = """
-EDUCATION
+if __name__ == "__main__":
 
-B.Tech in Computer Science and Engineering
-REVA University
-2023 - 2027
-CGPA: 8.2
-"""
+    resume_text = """
+    EDUCATION
 
-result = extract_education(resume_text)
+    B.E. in Computer Science and Engineering — Artificial Intelligence & Machine Learning
+    REVA University | 2023–2026
+    """
 
-print(result)
+    result = extract_education(resume_text)
+
+    print("Education:", result)

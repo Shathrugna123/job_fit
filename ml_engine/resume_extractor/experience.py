@@ -10,6 +10,24 @@ def extract_experience(text):
 
     lines = text.splitlines()
 
+    inside_experience = False
+
+    experience_headings = [
+        "experience",
+        "work experience",
+        "professional experience",
+        "internship experience"
+    ]
+
+    other_headings = [
+        "education",
+        "projects",
+        "technical skills",
+        "research publication",
+        "certifications",
+        "achievements"
+    ]
+
     for line in lines:
 
         line = line.strip()
@@ -17,40 +35,40 @@ def extract_experience(text):
         if not line:
             continue
 
-        # Extract job title
+        heading = line.lower()
+
+        if heading in experience_headings:
+            inside_experience = True
+            continue
+
+        if heading in other_headings:
+            inside_experience = False
+            continue
+
+        if not inside_experience:
+            continue
+
         if "Developer" in line or "Engineer" in line:
             experience_info["job_title"] = line
 
-        # Extract company
         elif "Technologies" in line or "Solutions" in line:
             experience_info["company"] = line
 
-        # Extract duration
-        elif "-" in line and any(month in line for month in [
-            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-        ]):
-            experience_info["duration"] = line
-
-        # Extract responsibilities
-        elif experience_info["job_title"] and experience_info["company"]:
+        else:
             experience_info["responsibilities"].append(line)
 
     return experience_info
+if __name__ == "__main__":
 
+    resume_text = """
+    EDUCATION
+    B.E. in Computer Science
 
-# Testing
-resume_text = """
-WORK EXPERIENCE
+    PROJECTS
+    AI Traffic Detection System
 
-Python Developer
-ABC Technologies
-Jan 2025 - Dec 2025
+    """
 
-Developed REST APIs using Django.
-Worked with MySQL databases.
-"""
+    result = extract_experience(resume_text)
 
-result = extract_experience(resume_text)
-
-print(result)
+    print("Experience:", result)

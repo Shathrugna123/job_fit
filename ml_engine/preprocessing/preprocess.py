@@ -1,10 +1,9 @@
-
-from normalize import normalize
-from tokenizer import tokenizer
-from stopwords import remove_stopwords
-from lemmatizer import lemmatizer
-from punctuation import clean_punctuation
-from skill_normalizer import normalize_skills
+from ml_engine.preprocessing.normalize import normalize
+from ml_engine.preprocessing.tokenizer import tokenizer
+from ml_engine.preprocessing.stopwords import remove_stopwords
+from ml_engine.preprocessing.lemmatizer import lemmatizer
+from ml_engine.preprocessing.punctuation import clean_punctuation
+from ml_engine.preprocessing.skill_normalizer import normalize_skills
 
 
 def preprocess_resume(text):
