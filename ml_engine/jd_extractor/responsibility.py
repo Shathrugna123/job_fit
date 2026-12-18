@@ -5,24 +5,23 @@ def extract_responsibilities(text):
 
     lines = text.splitlines()
     inside_responsibilities = False
+    current_responsibility = ""
 
     responsibility_headings = [
-        "responsibilities",
         "roles and responsibilities",
+        "responsibilities",
         "job responsibilities",
-        "duties",
         "job duties"
     ]
 
     other_headings = [
-        "requirements",
+        "technical skills",
+        "skills and competencies",
+        "additional competencies",
+        "assessment process",
         "qualifications",
         "education",
-        "skills",
-        "required skills",
-        "preferred skills",
-        "compensation",
-        "benefits"
+        "candidate expectations"
     ]
 
     for line in lines:
@@ -32,18 +31,42 @@ def extract_responsibilities(text):
         if not line:
             continue
 
-        heading = line.lower().rstrip(": ")
+        cleaned_line = line.lstrip("•*- ").strip()
+        heading = cleaned_line.lower().strip("0123456789. :")
 
-        if heading in responsibility_headings:
+        if any(keyword in heading for keyword in responsibility_headings):
             inside_responsibilities = True
             continue
 
-        if heading in other_headings:
+        if any(keyword in heading for keyword in other_headings):
             inside_responsibilities = False
+
+            if current_responsibility:
+                responsibilities.append(current_responsibility)
+                current_responsibility = ""
+
             continue
 
-        if inside_responsibilities:
-            responsibilities.append(line)
+        if not inside_responsibilities:
+            continue
+
+        # Start a new responsibility when a bullet is present.
+        if line.startswith("•"):
+
+            if current_responsibility:
+                responsibilities.append(current_responsibility)
+
+            current_responsibility = cleaned_line
+
+        else:
+
+            if current_responsibility:
+                current_responsibility += " " + cleaned_line
+            else:
+                current_responsibility = cleaned_line
+
+    if current_responsibility:
+        responsibilities.append(current_responsibility)
 
     return responsibilities
 
@@ -51,15 +74,20 @@ def extract_responsibilities(text):
 if __name__ == "__main__":
 
     sample_text = """
-    RESPONSIBILITIES
-    Develop and maintain software applications.
-    Write clean and reusable code.
-    Debug and test applications.
+    3. Roles and Responsibilities
 
-    REQUIREMENTS
-    Python programming knowledge.
+    • Design, develop, test, and maintain scalable full-stack applications using modern
+      programming languages, frameworks, and development practices.
+
+    • Apply artificial intelligence tools and techniques to improve software development
+      productivity, code quality, and engineering efficiency.
+
+    4. Technical Skills and Competencies
+
+    Python, Java and SQL.
     """
 
     result = extract_responsibilities(sample_text)
 
-    print("Responsibilities:", result)
+    for item in result:
+        print(item)

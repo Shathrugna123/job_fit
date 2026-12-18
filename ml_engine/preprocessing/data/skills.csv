@@ -1,5 +1,5 @@
 ﻿canonical_skill,aliases,category
-ABAP,,Programming Languages
+ABAP,Advanced Business Application Programming,Programming Languages
 ActionScript,,Programming Languages
 Ada,,Programming Languages
 Apex,,Programming Languages
@@ -983,7 +983,7 @@ Redis,,Databases
 Redis Vector Search,,Databases
 Riak KV,,Databases
 RocksDB,,Databases
-SAP HANA,,Databases
+SAP HANA,HANA,Databases
 ScyllaDB,,Databases
 SingleStore,,Databases
 Spanner,,Databases
@@ -1879,7 +1879,7 @@ Netty,,APIs and Networking
 Netty HTTP,,APIs and Networking
 Netty.io,,APIs and Networking
 NTP,,APIs and Networking
-OData,,APIs and Networking
+OData,Open Data Protocol,APIs and Networking
 OPC UA,,APIs and Networking
 OSPF,,APIs and Networking
 PAT,,APIs and Networking
@@ -1918,3 +1918,36 @@ WSO2 API Manager,,APIs and Networking
 XML-RPC,,APIs and Networking
 Z-Wave,,APIs and Networking
 Zigbee,,APIs and Networking
+ABAP CDS,ABAP Core Data Services;Core Data Services;CDS,SAP Development
+ABAP RESTful Application Programming Model,RAP;ABAP RAP,SAP Development
+SAP Business Technology Platform,SAP BTP;BTP,SAP Development
+SAP Joule,Joule;Joule for Developers,SAP Development
+SAP Fiori,Fiori,SAP Development
+SAPUI5,SAP UI5;UI5,SAP Development
+SAP Cloud Application Programming Model,SAP CAP;CAP,SAP Development
+ABAP Development Tools,ADT;ABAP in Eclipse,SAP Development
+SAP S/4HANA,S/4HANA;SAP S4HANA;S4HANA,SAP Development
+SAP Gateway,SAP NetWeaver Gateway,SAP Development
+Business Application Programming Interface,BAPI,SAP Development
+Intermediate Document,IDoc;IDocs,SAP Development
+ABAP Remote Function Call,ABAP RFC;RFC,SAP Development
+ABAP List Viewer,ALV,SAP Development
+SAP HANA SQLScript,HANA SQLScript;SQLScript,SAP Development
+SAP Business Application Studio,SAP BAS;Business Application Studio,SAP Development
+SAP Fiori elements,Fiori elements,SAP Development
+SAP Build,SAP Build Apps;SAP Build Process Automation,SAP Development
+SAP Cloud Connector,SAP BTP Cloud Connector,SAP Development
+SAP Integration Suite,SAP Cloud Integration;CPI,SAP Development
+SAP Datasphere,SAP Data Warehouse Cloud,SAP Development
+SAP Transport Management System,SAP TMS,SAP Development
+ABAP Unit,ABAP Unit Testing,SAP Development
+ABAP Test Cockpit,ATC,SAP Development
+CDS View,Core Data Services View;ABAP CDS View,SAP Development
+CDS View Entity,ABAP CDS View Entity,SAP Development
+Behavior Definition,ABAP Behavior Definition;BDEF,SAP Development
+Service Definition,ABAP Service Definition,SAP Development
+Service Binding,ABAP Service Binding,SAP Development
+OData V2,OData 2.0;Open Data Protocol V2,SAP Development
+OData V4,OData 4.0;Open Data Protocol V4,SAP Development
+SAP Business Application Programming Interface,SAP BAPI,SAP Development
+SAP ABAP Cloud,ABAP Cloud,SAP Development

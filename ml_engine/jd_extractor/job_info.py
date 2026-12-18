@@ -11,26 +11,52 @@ def extract_job_info(text):
 
     lines = text.splitlines()
 
-    for line in lines:
+    for i, line in enumerate(lines):
 
         line = line.strip()
+        cleaned_line = line.lstrip("•*- ").strip()
+        lower_line = cleaned_line.lower()
 
-        lower_line = line.lower()
+        # Company
+        if lower_line.startswith("company:"):
+            job_info["company"] = cleaned_line.split(":", 1)[1].strip()
 
-        if "pvt ltd" in lower_line or "private limited" in lower_line:
-            job_info["company"] = line
+        elif (
+            job_info["company"] is None
+            and ("pvt ltd" in lower_line or "private limited" in lower_line)
+        ):
+            job_info["company"] = cleaned_line
+
+        # Job title
+        if lower_line.startswith("job description:"):
+            job_info["job_title"] = cleaned_line.split(":", 1)[1].strip()
 
         elif lower_line.startswith("jd:"):
-            job_info["job_title"] = line.split(":", 1)[1].strip()
+            title = cleaned_line.split(":", 1)[1].strip()
 
-        elif lower_line.startswith("role:"):
-            job_info["role"] = line.split(":", 1)[1].strip()
+            j = i + 1
+            while j < len(lines):
+                next_line = lines[j].strip()
 
+                if not next_line or next_line.startswith("•"):
+                    break
+
+                title += " " + next_line
+                j += 1
+
+            job_info["job_title"] = title
+
+        # Role
+        elif lower_line.startswith("role:") or lower_line.startswith("job roles:"):
+            job_info["role"] = cleaned_line.split(":", 1)[1].strip()
+
+        # Location
         elif lower_line.startswith("location:"):
-            job_info["location"] = line.split(":", 1)[1].strip()
+            job_info["location"] = cleaned_line.split(":", 1)[1].strip()
 
-        elif "experience" in lower_line:
-            job_info["experience"] = line.split(":", 1)[-1].strip()
+        # Experience
+        elif lower_line.startswith("experience:"):
+            job_info["experience"] = cleaned_line.split(":", 1)[1].strip()
 
     return job_info
 
@@ -38,14 +64,10 @@ def extract_job_info(text):
 if __name__ == "__main__":
 
     sample_text = """
-    BUFFERZERO BUSINESS SOLUTIONS PVT LTD
-
-    JD: SAP ABAP Technical Developer
-    Role: Software Trainee
+    Job Description: Specialist Programmer
+    Company: Infosys
+    Job Roles: Specialist Programmer L1/L2/L3 (Trainee)
     Location: Bengaluru
-    Experience: 0-2 years
     """
 
-    result = extract_job_info(sample_text)
-
-    print(result)
+    print(extract_job_info(sample_text))

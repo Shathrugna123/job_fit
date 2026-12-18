@@ -2,9 +2,17 @@
 def extract_qualifications(text):
 
     qualifications = []
-
     lines = text.splitlines()
-    inside_qualifications = False
+
+    qualification_labels = [
+        "education:",
+        "qualification:",
+        "qualifications:",
+        "pass-out year:",
+        "graduation requirement:",
+        "eligibility:",
+        "academic requirements:"
+    ]
 
     qualification_headings = [
         "qualifications",
@@ -18,12 +26,14 @@ def extract_qualifications(text):
     other_headings = [
         "responsibilities",
         "roles and responsibilities",
-        "skills",
-        "required skills",
-        "preferred skills",
-        "compensation",
-        "benefits"
+        "technical skills",
+        "skills and competencies",
+        "additional competencies",
+        "assessment process",
+        "candidate expectations"
     ]
+
+    inside_qualifications = False
 
     for line in lines:
 
@@ -32,18 +42,49 @@ def extract_qualifications(text):
         if not line:
             continue
 
-        heading = line.lower().rstrip(": ")
+        cleaned_line = line.lstrip("•*- ").strip()
+        lower_line = cleaned_line.lower()
+
+        matched = False
+
+        # Handle inline labels
+        for label in qualification_labels:
+
+            if lower_line.startswith(label):
+
+                value = cleaned_line.split(":", 1)[1].strip()
+
+                if value:
+                    qualifications.append(value)
+
+                inside_qualifications = True
+                matched = True
+                break
+
+        if matched:
+            continue
+
+        # Handle section headings
+        heading = lower_line.strip("0123456789. :")
 
         if heading in qualification_headings:
             inside_qualifications = True
             continue
 
-        if heading in other_headings:
+        if any(keyword in heading for keyword in other_headings):
             inside_qualifications = False
             continue
 
+        # Handle continuation lines
         if inside_qualifications:
-            qualifications.append(line)
+
+            if line.startswith("•"):
+                continue
+
+            if qualifications:
+                qualifications[-1] += " " + cleaned_line
+            else:
+                qualifications.append(cleaned_line)
 
     return qualifications
 
@@ -51,14 +92,10 @@ def extract_qualifications(text):
 if __name__ == "__main__":
 
     sample_text = """
-    EDUCATION
-    B.Tech in Computer Science.
-    Must have completed graduation.
-
-    SKILLS
-    Python and Django.
+    • Education: 10+2+4 or 10+3+3
+      Any technical background is acceptable.
+    • Pass-out Year: Only candidates who graduated before 2023 and 2024
+    • Graduation Requirement: Must have completed graduation
     """
 
-    result = extract_qualifications(sample_text)
-
-    print("Qualifications:", result)
+    print(extract_qualifications(sample_text))
