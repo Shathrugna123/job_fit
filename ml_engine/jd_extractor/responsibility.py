@@ -4,6 +4,7 @@ def extract_responsibilities(text):
     responsibilities = []
 
     lines = text.splitlines()
+
     inside_responsibilities = False
     current_responsibility = ""
 
@@ -11,7 +12,11 @@ def extract_responsibilities(text):
         "roles and responsibilities",
         "responsibilities",
         "job responsibilities",
-        "job duties"
+        "job duties",
+        "key responsibilities",
+        "what you will do",
+        "what you'll do",
+        "role and responsibilities"
     ]
 
     other_headings = [
@@ -21,7 +26,15 @@ def extract_responsibilities(text):
         "assessment process",
         "qualifications",
         "education",
-        "candidate expectations"
+        "candidate expectations",
+        "required skills",
+        "preferred skills",
+        "job details",
+        "role",
+        "technology",
+        "location",
+        "salary",
+        "ctc"
     ]
 
     for line in lines:
@@ -35,10 +48,12 @@ def extract_responsibilities(text):
         heading = cleaned_line.lower().strip("0123456789. :")
 
         if any(keyword in heading for keyword in responsibility_headings):
+
             inside_responsibilities = True
             continue
 
         if any(keyword in heading for keyword in other_headings):
+
             inside_responsibilities = False
 
             if current_responsibility:
@@ -50,7 +65,6 @@ def extract_responsibilities(text):
         if not inside_responsibilities:
             continue
 
-        # Start a new responsibility when a bullet is present.
         if line.startswith("•"):
 
             if current_responsibility:
@@ -69,25 +83,3 @@ def extract_responsibilities(text):
         responsibilities.append(current_responsibility)
 
     return responsibilities
-
-
-if __name__ == "__main__":
-
-    sample_text = """
-    3. Roles and Responsibilities
-
-    • Design, develop, test, and maintain scalable full-stack applications using modern
-      programming languages, frameworks, and development practices.
-
-    • Apply artificial intelligence tools and techniques to improve software development
-      productivity, code quality, and engineering efficiency.
-
-    4. Technical Skills and Competencies
-
-    Python, Java and SQL.
-    """
-
-    result = extract_responsibilities(sample_text)
-
-    for item in result:
-        print(item)

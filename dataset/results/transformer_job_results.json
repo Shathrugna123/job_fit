@@ -1,0 +1,24 @@
+[
+    {
+        "job_title": "Specialist Programmer",
+        "company": "Infosys",
+        "jd_file": "jd2.pdf",
+        "section_scores": {
+            "skills_similarity": 0.0684,
+            "experience_similarity": 0.0,
+            "projects_similarity": 0.3429
+        },
+        "transformer_score": 0.1028
+    },
+    {
+        "job_title": "SAP ABAP technical Developer ( ABAP, Hana, CDS, Odata, RAP, BTP, Joules)",
+        "company": "BUFFERZERO BUSINESS SOLUTIONS PVT LTD",
+        "jd_file": "jd1.pdf",
+        "section_scores": {
+            "skills_similarity": 0.009,
+            "experience_similarity": 0.0,
+            "projects_similarity": 0.1851
+        },
+        "transformer_score": 0.0415
+    }
+]

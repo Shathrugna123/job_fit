@@ -1,0 +1,58 @@
+[
+    {
+        "candidate": {
+            "name": "Aarav Mehta\n",
+            "email": "aarav.mehta@example.com",
+            "location": "Bengaluru"
+        },
+        "resume_file": "resume_2_sap_abap_developer.pdf",
+        "section_scores": {
+            "skills_similarity": 0.8522,
+            "experience_similarity": 0.7574,
+            "projects_similarity": 0.0
+        },
+        "transformer_score": 0.6533
+    },
+    {
+        "candidate": {
+            "name": "Kabir Shah\nJunior Python",
+            "email": "kabir.shah@example.com",
+            "location": "Hyderabad"
+        },
+        "resume_file": "resume_4_python_ml_engineer.pdf",
+        "section_scores": {
+            "skills_similarity": 0.2575,
+            "experience_similarity": 0.357,
+            "projects_similarity": 0.0
+        },
+        "transformer_score": 0.2359
+    },
+    {
+        "candidate": {
+            "name": "Nisha Rao\nJunior Software",
+            "email": "nisha.rao@example.com",
+            "location": "Mysuru"
+        },
+        "resume_file": "resume_3_java_erp_developer.pdf",
+        "section_scores": {
+            "skills_similarity": 0.1689,
+            "experience_similarity": 0.4034,
+            "projects_similarity": 0.0
+        },
+        "transformer_score": 0.2055
+    },
+    {
+        "candidate": {
+            "name": "Shathrugna Dhiru",
+            "email": "shathrugna123@outlook.com",
+            "location": "Bengaluru"
+        },
+        "resume_file": "sample_resume.pdf",
+        "section_scores": {
+            "skills_similarity": 0.009,
+            "experience_similarity": 0.0,
+            "projects_similarity": 0.1851
+        },
+        "transformer_score": 0.0415
+    }
+]
