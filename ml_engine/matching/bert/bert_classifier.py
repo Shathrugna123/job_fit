@@ -1,23 +1,38 @@
 
 import torch
 
-from ml_engine.matching.bert.bert_model import bert_model
+from transformers import BertForSequenceClassification
+
+MODEL_PATH = "ml_engine/matching/bert/trained_model"
+
+device = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+bert_model = BertForSequenceClassification.from_pretrained(
+    MODEL_PATH
+)
+
+bert_model.to(device)
+bert_model.eval()
 
 
 def classify_resume_jd(input_ids, attention_mask):
 
-    bert_model.eval()
+    input_ids = input_ids.unsqueeze(0).to(device)
+    attention_mask = attention_mask.unsqueeze(0).to(device)
 
     with torch.no_grad():
 
         outputs = bert_model(
-            input_ids=input_ids.unsqueeze(0),
-            attention_mask=attention_mask.unsqueeze(0)
+            input_ids=input_ids,
+            attention_mask=attention_mask
         )
 
-        logits = outputs.logits
-
-        probabilities = torch.softmax(logits, dim=1)
+        probabilities = torch.softmax(
+            outputs.logits,
+            dim=1
+        )
 
         predicted_class = torch.argmax(
             probabilities,
@@ -26,6 +41,10 @@ def classify_resume_jd(input_ids, attention_mask):
 
     return {
         "prediction": predicted_class,
+        "prediction_label": (
+            "Match" if predicted_class == 1
+            else "Not Match"
+        ),
         "match_probability": round(
             probabilities[0][1].item(), 4
         ),
