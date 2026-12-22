@@ -1,0 +1,46 @@
+[
+    {
+        "candidate": {
+            "name": "Nisha Rao\nJunior Software",
+            "email": "nisha.rao@example.com",
+            "location": "Mysuru"
+        },
+        "resume_file": "resume_3_java_erp_developer.pdf",
+        "prediction": "Match",
+        "match_probability": 0.8835,
+        "not_match_probability": 0.1165
+    },
+    {
+        "candidate": {
+            "name": "Aarav Mehta\n",
+            "email": "aarav.mehta@example.com",
+            "location": "Bengaluru"
+        },
+        "resume_file": "resume_2_sap_abap_developer.pdf",
+        "prediction": "Match",
+        "match_probability": 0.8707,
+        "not_match_probability": 0.1293
+    },
+    {
+        "candidate": {
+            "name": "Kabir Shah\nJunior Python",
+            "email": "kabir.shah@example.com",
+            "location": "Hyderabad"
+        },
+        "resume_file": "resume_4_python_ml_engineer.pdf",
+        "prediction": "Match",
+        "match_probability": 0.8109,
+        "not_match_probability": 0.1891
+    },
+    {
+        "candidate": {
+            "name": "Shathrugna Dhiru",
+            "email": "shathrugna123@outlook.com",
+            "location": "Bengaluru"
+        },
+        "resume_file": "sample_resume.pdf",
+        "prediction": "Match",
+        "match_probability": 0.8016,
+        "not_match_probability": 0.1984
+    }
+]

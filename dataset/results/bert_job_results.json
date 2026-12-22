@@ -1,0 +1,14 @@
+[
+    {
+        "job_description": "jd2.pdf",
+        "prediction": "Match",
+        "match_probability": 0.8622,
+        "not_match_probability": 0.1378
+    },
+    {
+        "job_description": "jd1.pdf",
+        "prediction": "Match",
+        "match_probability": 0.8016,
+        "not_match_probability": 0.1984
+    }
+]
