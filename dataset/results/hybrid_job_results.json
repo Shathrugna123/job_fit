@@ -1,0 +1,30 @@
+[
+    {
+        "job_description": "jd2.pdf",
+        "tfidf_score": 0.0846,
+        "bm25_score": -1.8582535729847152,
+        "semantic_score": 0.3456,
+        "transformer_score": 0.1028,
+        "bert_score": 0.8622,
+        "normalized_tfidf_score": 1.0,
+        "normalized_bm25_score": 0.0,
+        "normalized_semantic_score": 1.0,
+        "normalized_transformer_score": 1.0,
+        "normalized_bert_score": 1.0,
+        "hybrid_score": 0.85
+    },
+    {
+        "job_description": "jd1.pdf",
+        "tfidf_score": 0.0152,
+        "bm25_score": -1.5218722367006174,
+        "semantic_score": 0.1424,
+        "transformer_score": 0.0415,
+        "bert_score": 0.8016,
+        "normalized_tfidf_score": 0.0,
+        "normalized_bm25_score": 1.0,
+        "normalized_semantic_score": 0.0,
+        "normalized_transformer_score": 0.0,
+        "normalized_bert_score": 0.0,
+        "hybrid_score": 0.15
+    }
+]

@@ -1,0 +1,78 @@
+[
+    {
+        "candidate": {
+            "name": "Aarav Mehta\n",
+            "email": "aarav.mehta@example.com",
+            "location": "Bengaluru"
+        },
+        "resume_file": "resume_2_sap_abap_developer.pdf",
+        "tfidf_score": 0.1552,
+        "bm25_score": 13.83338202427173,
+        "semantic_score": 0.7831,
+        "transformer_score": 0.6533,
+        "bert_score": 0.8707,
+        "normalized_tfidf_score": 1.0,
+        "normalized_bm25_score": 1.0,
+        "normalized_semantic_score": 1.0,
+        "normalized_transformer_score": 1.0,
+        "normalized_bert_score": 0.8437,
+        "hybrid_score": 0.9609
+    },
+    {
+        "candidate": {
+            "name": "Nisha Rao\nJunior Software",
+            "email": "nisha.rao@example.com",
+            "location": "Mysuru"
+        },
+        "resume_file": "resume_3_java_erp_developer.pdf",
+        "tfidf_score": 0.0406,
+        "bm25_score": 6.605622728737518,
+        "semantic_score": 0.1969,
+        "transformer_score": 0.2055,
+        "bert_score": 0.8835,
+        "normalized_tfidf_score": 0.1814,
+        "normalized_bm25_score": 0.0,
+        "normalized_semantic_score": 0.0851,
+        "normalized_transformer_score": 0.2681,
+        "normalized_bert_score": 1.0,
+        "hybrid_score": 0.3613
+    },
+    {
+        "candidate": {
+            "name": "Kabir Shah\nJunior Python",
+            "email": "kabir.shah@example.com",
+            "location": "Hyderabad"
+        },
+        "resume_file": "resume_4_python_ml_engineer.pdf",
+        "tfidf_score": 0.0387,
+        "bm25_score": 7.816625166588785,
+        "semantic_score": 0.286,
+        "transformer_score": 0.2359,
+        "bert_score": 0.8109,
+        "normalized_tfidf_score": 0.1679,
+        "normalized_bm25_score": 0.1675,
+        "normalized_semantic_score": 0.2241,
+        "normalized_transformer_score": 0.3178,
+        "normalized_bert_score": 0.1136,
+        "hybrid_score": 0.203
+    },
+    {
+        "candidate": {
+            "name": "Shathrugna Dhiru",
+            "email": "shathrugna123@outlook.com",
+            "location": "Bengaluru"
+        },
+        "resume_file": "sample_resume.pdf",
+        "tfidf_score": 0.0152,
+        "bm25_score": 8.128661859898227,
+        "semantic_score": 0.1424,
+        "transformer_score": 0.0415,
+        "bert_score": 0.8016,
+        "normalized_tfidf_score": 0.0,
+        "normalized_bm25_score": 0.2107,
+        "normalized_semantic_score": 0.0,
+        "normalized_transformer_score": 0.0,
+        "normalized_bert_score": 0.0,
+        "hybrid_score": 0.0316
+    }
+]
