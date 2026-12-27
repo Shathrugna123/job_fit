@@ -3,34 +3,20 @@
     evaluate_recommendation_priorities
 )
 
-
 expected_skill_gaps = {
-    "matched_required_skills": [
-        "Python",
-        "Django",
-        "PostgreSQL"
-    ],
-    "missing_required_skills": [
-        "Docker"
-    ],
+    "matched_required_skills": ["Python", "Django", "PostgreSQL"],
+    "missing_required_skills": ["Docker"],
     "matched_preferred_skills": [],
     "required_skill_coverage_percentage": 75.0
 }
 
-
+# Deliberately incorrect: Docker is marked as matched.
 actual_skill_gaps = {
-    "matched_required_skills": [
-        "Python",
-        "Django",
-        "PostgreSQL"
-    ],
-    "missing_required_skills": [
-        "Docker"
-    ],
+    "matched_required_skills": ["Python", "Django", "PostgreSQL", "Docker"],
+    "missing_required_skills": [],
     "matched_preferred_skills": [],
-    "required_skill_coverage_percentage": 75.0
+    "required_skill_coverage_percentage": 100.0
 }
-
 
 expected_recommendations = {
     "recommendations": [
@@ -40,15 +26,14 @@ expected_recommendations = {
     ]
 }
 
-
+# Deliberately incorrect: AWS has the wrong priority.
 actual_recommendations = {
     "learning_recommendations": [
         {"skill": "Docker", "priority": "High"},
-        {"skill": "AWS", "priority": "Medium"},
+        {"skill": "AWS", "priority": "Low"},
         {"skill": "Git", "priority": "Medium"}
     ]
 }
-
 
 skill_results = evaluate_skill_gap_output(
     expected_skill_gaps,
@@ -60,9 +45,8 @@ recommendation_results = evaluate_recommendation_priorities(
     actual_recommendations
 )
 
-
-print("\n========== SKILL GAP EVALUATION ==========\n")
+print("\n========== FAILURE TEST: SKILL GAP ==========")
 print(skill_results)
 
-print("\n========== RECOMMENDATION EVALUATION ==========\n")
+print("\n========== FAILURE TEST: RECOMMENDATIONS ==========")
 print(recommendation_results)
