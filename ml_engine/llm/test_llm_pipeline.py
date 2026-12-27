@@ -104,6 +104,9 @@ assert result["skill_gap_analysis"]["python_results"][
 ] == 75.0
 
 assert len(result["learning_recommendations"]["llm_results"]) == 3
+assert "recommendation_quality" in result
+assert result["recommendation_quality"]["overall_pass"] is True
+assert len(result["recommendation_quality"]["recommendations"]) == 3
 
 assert result["evidence_validation"]["education"]["supported"] == [
     "B.Tech"
@@ -116,25 +119,24 @@ assert result["evidence_validation"]["projects"]["supported"] == [
 print("PASSED: Valid response and evidence accepted.")
 
 
-def expect_failure(test_name, response):
+def expect_fallback(test_name, response):
 
     print(f"\n========== {test_name} ==========")
 
-    try:
-        run_pipeline_with_response(response)
+    result = run_pipeline_with_response(response)
 
-    except ValueError as error:
-        print("PASSED: Invalid response rejected.")
-        print("Reason:", error)
-        return
+    assert result["llm_status"]["status"] == "fallback"
+    assert result["skill_gap_analysis"]["llm_explanation"] is None
+    assert result["strength_analysis"]["llm_explanation"] is None
+    assert result["learning_recommendations"]["llm_results"] is None
+    assert result["learning_recommendations"]["fallback_results"] is not None
 
-    raise AssertionError(
-        f"{test_name} failed: invalid response was accepted."
-    )
+    print("PASSED: Invalid LLM response triggered Python fallback.")
+    print("Reason:", result["llm_status"]["reason"])
 
 
 # TEST 2
-expect_failure(
+expect_fallback(
     "TEST 2: INVALID JSON",
     "{invalid json"
 )
@@ -144,7 +146,7 @@ expect_failure(
 missing_field = deepcopy(valid_response)
 del missing_field["skill_gap_explanation"]
 
-expect_failure(
+expect_fallback(
     "TEST 3: MISSING FIELD",
     json.dumps(missing_field)
 )
@@ -154,7 +156,7 @@ expect_failure(
 incorrect_priority = deepcopy(valid_response)
 incorrect_priority["learning_recommendations"][0]["priority"] = "Low"
 
-expect_failure(
+expect_fallback(
     "TEST 4: INCORRECT PRIORITY",
     json.dumps(incorrect_priority)
 )
@@ -166,7 +168,7 @@ duplicate_skill["learning_recommendations"].append(
     deepcopy(duplicate_skill["learning_recommendations"][0])
 )
 
-expect_failure(
+expect_fallback(
     "TEST 5: DUPLICATE SKILL",
     json.dumps(duplicate_skill)
 )
@@ -191,8 +193,6 @@ print("\n========== TEST 6: UNSUPPORTED PROJECT CLAIM ==========")
 print("PASSED: Unsupported project claim flagged.")
 
 
-print("\n========== FINAL RESULT ==========")
-print("ALL SEVEN PIPELINE TESTS PASSED")
 
 
 # TEST 7: ALL EVIDENCE CATEGORIES
@@ -248,3 +248,65 @@ print("Projects: PASSED")
 print("Certifications: PASSED")
 print("TEST 7 PASSED")
 
+
+
+# TEST 8: POOR RECOMMENDATION THROUGH PIPELINE
+print("\n========== TEST 8: POOR RECOMMENDATION ==========")
+
+poor_response = deepcopy(valid_response)
+
+poor_response["learning_recommendations"][0]["purpose"] = ""
+poor_response["learning_recommendations"][0]["topics_to_learn"] = []
+
+result = run_pipeline_with_response(
+    json.dumps(poor_response)
+)
+
+assert result["recommendation_quality"]["overall_pass"] is False
+
+docker_quality = result["recommendation_quality"]["recommendations"][0]
+
+assert docker_quality["purpose_valid"] is False
+assert docker_quality["topics_to_learn_valid"] is False
+
+print("PASSED: Poor recommendation flagged by pipeline.")
+
+print("\n========== FINAL RESULT ==========")
+print("ALL EIGHT PIPELINE TESTS PASSED")
+
+# TEST 9: OPENROUTER API FAILURE FALLBACK
+print("\n========== TEST 9: OPENROUTER API FAILURE ==========")
+
+with patch(
+    "ml_engine.llm.llm_pipeline.OpenRouterClient"
+) as mock_client_class:
+
+    mock_client = mock_client_class.return_value
+
+    mock_client.generate_response.side_effect = RuntimeError(
+        "OpenRouter API unavailable after retries."
+    )
+
+    result = analyze_candidate(
+        resume_data,
+        jd_data,
+        ranking_data
+    )
+
+assert result["llm_status"]["status"] == "fallback"
+assert "OpenRouter API unavailable" in result["llm_status"]["reason"]
+
+assert result["skill_gap_analysis"]["llm_explanation"] is None
+assert result["strength_analysis"]["llm_explanation"] is None
+
+assert result["learning_recommendations"]["llm_results"] is None
+assert result["learning_recommendations"]["fallback_results"] is not None
+
+mock_client.generate_response.assert_called_once()
+
+print("PASSED: API failure triggered Python fallback.")
+print("PASSED: Python skill-gap results are available.")
+print("PASSED: Python learning recommendations are available.")
+
+print("\n========== FINAL RESULT ==========")
+print("ALL NINE PIPELINE TESTS PASSED")

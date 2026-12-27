@@ -135,6 +135,11 @@ def rank_candidates_hybrid(resume_folder, jd_path):
         results.append({
             "candidate": resume_data.get("candidate"),
             "resume_file": candidate["resume_path"].name,
+
+            # Preserve structured data for LLM analysis
+            "resume_data": resume_data,
+            "jd_data": jd_data,
+
             "tfidf_score": tfidf_score,
             "bm25_score": bm25_scores.get(index, 0.0),
             "semantic_score": semantic_score,

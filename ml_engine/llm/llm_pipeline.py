@@ -10,6 +10,7 @@ from ml_engine.llm.recommendation_engine import (
 from ml_engine.llm.evidence_validator import (
     validate_candidate_evidence
 )
+from ml_engine.llm.llm_evaluator import evaluate_recommendation_quality
 from ml_engine.llm.llm_client import OpenRouterClient
 from ml_engine.llm.structured_output import (
     parse_llm_json,
@@ -104,11 +105,16 @@ STRICT RULES:
 - Do not use Markdown code fences.
 
 STRUCTURED EVIDENCE FIELD RULES:
-- education_claims: Exact education details found in the resume.
-- experience_claims: Exact experience details found in the resume.
-- project_claims: Exact project details found in the resume.
-- certification_claims: Exact certification details found in the resume.
-- Do not add interpretations or inferred achievements to these fields.
+- All four evidence fields MUST contain lists of non-empty strings.
+- Never return dictionaries, objects, numbers, null values or nested lists.
+- education_claims: Convert each education object into a concise string using only its available factual fields.
+- experience_claims: Convert each experience object into a concise string using only its available factual fields.
+- project_claims: Convert each project object into a concise string using only its available factual fields.
+- certification_claims: Convert each certification object into a concise string using only its available factual fields.
+- Example: {{"degree": "B.Tech Computer Science"}} becomes "B.Tech Computer Science".
+- Do not invent missing fields or combine unrelated facts.
+- If a category contains no usable evidence, return an empty list.
+- Preserve the original factual meaning of every claim.
 
 RETURN EXACTLY THIS JSON STRUCTURE:
 {{
@@ -133,16 +139,57 @@ RETURN EXACTLY THIS JSON STRUCTURE:
 }}
 """
 
-    client = OpenRouterClient()
+    try:
+        client = OpenRouterClient()
 
-    raw_response = client.generate_response(prompt)
+        raw_response = client.generate_response(prompt)
 
-    llm_result = parse_llm_json(raw_response)
+        llm_result = parse_llm_json(raw_response)
 
-    validate_combined_llm_output(
-        llm_result,
-        learning_priorities
-    )
+        validate_combined_llm_output(
+            llm_result,
+            learning_priorities
+        )
+
+    except (RuntimeError, ValueError) as error:
+
+        return {
+            "ranking": ranking_data,
+
+            "llm_status": {
+                "status": "fallback",
+                "reason": str(error)
+            },
+
+            "skill_gap_analysis": {
+                "python_results": skill_gaps,
+                "llm_explanation": None
+            },
+
+            "strength_analysis": {
+                "python_results": evidence_analysis,
+                "llm_explanation": None
+            },
+
+            "learning_recommendations": {
+                "python_results": learning_priorities,
+                "llm_results": None,
+                "fallback_results": learning_priorities["recommendations"]
+            },
+
+            "overall_explanation": None,
+
+            "evidence_validation": {
+                "status": "not_available",
+                "reason": "LLM evidence extraction was unavailable."
+            },
+
+            "recommendation_quality": {
+                "status": "not_evaluated",
+                "overall_pass": None,
+                "recommendations": []
+            }
+        }
 
     # Python is authoritative for matched skills.
     claims = {
@@ -161,8 +208,16 @@ RETURN EXACTLY THIS JSON STRUCTURE:
         resume_data
     )
 
+    recommendation_quality = evaluate_recommendation_quality(
+        llm_result["learning_recommendations"]
+    )
+
     return {
         "ranking": ranking_data,
+        "llm_status": {
+            "status": "success",
+            "reason": None
+        },
         "skill_gap_analysis": {
             "python_results": skill_gaps,
             "llm_explanation": llm_result["skill_gap_explanation"]
@@ -176,5 +231,10 @@ RETURN EXACTLY THIS JSON STRUCTURE:
             "llm_results": llm_result["learning_recommendations"]
         },
         "overall_explanation": llm_result["overall_explanation"],
-        "evidence_validation": evidence_validation
+        "evidence_validation": evidence_validation,
+        "recommendation_quality": recommendation_quality
     }
+
+
+
+

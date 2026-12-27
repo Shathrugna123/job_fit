@@ -108,3 +108,56 @@ invalid_results = evaluate_skill_gap_output(
 
 print("\n========== TEST 5: INVALID SKILL DATA TYPE ==========")
 print(invalid_results)
+
+from ml_engine.llm.llm_evaluator import evaluate_recommendation_quality
+
+
+# TEST 6: COMPLETE RECOMMENDATION
+good_recommendations = [
+    {
+        "skill": "Docker",
+        "purpose": "Learn application containerization.",
+        "job_relevance": "Docker is required for this backend role.",
+        "topics_to_learn": ["Images", "Containers", "Dockerfiles"],
+        "practical_exercise": "Containerize a Django application.",
+        "mini_project": "Build and run a Dockerized Django API."
+    }
+]
+
+good_quality = evaluate_recommendation_quality(
+    good_recommendations
+)
+
+assert good_quality["overall_pass"] is True
+
+print("\n========== TEST 6: COMPLETE RECOMMENDATION ==========")
+print("PASSED: Complete recommendation accepted.")
+
+
+# TEST 7: INCOMPLETE RECOMMENDATION
+bad_recommendations = [
+    {
+        "skill": "Docker",
+        "purpose": "",
+        "job_relevance": "Docker is required for this backend role.",
+        "topics_to_learn": [],
+        "practical_exercise": "Practice Docker commands.",
+        "mini_project": "Build a Dockerized application."
+    }
+]
+
+bad_quality = evaluate_recommendation_quality(
+    bad_recommendations
+)
+
+assert bad_quality["overall_pass"] is False
+assert bad_quality["recommendations"][0]["purpose_valid"] is False
+assert bad_quality["recommendations"][0]["topics_to_learn_valid"] is False
+
+print("\n========== TEST 7: INCOMPLETE RECOMMENDATION ==========")
+print("PASSED: Incomplete recommendation rejected.")
+
+
+print("\n========== QUALITY EVALUATION COMPLETE ==========")
+print("BOTH NEW TESTS PASSED")
+

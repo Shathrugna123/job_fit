@@ -1,5 +1,5 @@
-
-import os
+﻿import os
+import time
 import requests
 
 from dotenv import load_dotenv
@@ -19,8 +19,10 @@ class OpenRouterClient:
             )
 
         self.api_url = "https://openrouter.ai/api/v1/chat/completions"
-
         self.model = "openrouter/free"
+
+        self.max_retries = 2
+        self.retry_delay = 1
 
         self.headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -45,69 +47,95 @@ class OpenRouterClient:
                 }
             ],
             "temperature": 0.2,
-            "max_tokens": 4000,
-            "reasoning": {
-                "effort": "minimal"
-            }
+            "max_tokens": 8000,
         }
 
-        try:
+        for attempt in range(self.max_retries + 1):
 
-            response = requests.post(
-                self.api_url,
-                headers=self.headers,
-                json=payload,
-                timeout=60
-            )
+            try:
 
-            response.raise_for_status()
-
-            result = response.json()
-
-            # Check whether the API returned choices
-            if "choices" not in result or not result["choices"]:
-                raise RuntimeError(
-                    f"No choices returned by OpenRouter: {result}"
+                response = requests.post(
+                    self.api_url,
+                    headers=self.headers,
+                    json=payload,
+                    timeout=60
                 )
 
-            choice = result["choices"][0]
+                response.raise_for_status()
 
-            message = choice.get("message", {})
+                result = response.json()
 
-            content = message.get("content")
+                if "choices" not in result or not result["choices"]:
+                    raise RuntimeError(
+                        f"No choices returned by OpenRouter: {result}"
+                    )
 
-            finish_reason = choice.get("finish_reason")
+                choice = result["choices"][0]
+                message = choice.get("message", {})
+                content = message.get("content")
+                finish_reason = choice.get("finish_reason")
 
-            # Check for empty response
-            if not content:
+                if finish_reason == "length":
+                    raise RuntimeError(
+                        "LLM response was truncated. "
+                        f"Model: {result.get('model')}. "
+                        f"Usage: {result.get('usage', {})}"
+                    )
+
+                if not content:
+                    raise RuntimeError(
+                        "LLM returned empty content. "
+                        f"Finish reason: {finish_reason}. "
+                        f"Model: {result.get('model')}. "
+                        f"Usage: {result.get('usage', {})}"
+                    )
+
+                return content
+
+            except requests.exceptions.Timeout:
+
+                if attempt < self.max_retries:
+                    time.sleep(self.retry_delay * (2 ** attempt))
+                    continue
+
                 raise RuntimeError(
-                    "LLM returned empty content. "
-                    f"Finish reason: {finish_reason}"
+                    "OpenRouter request timed out after retries."
                 )
 
-            # Check for truncated response
-            if finish_reason == "length":
+            except requests.exceptions.ConnectionError as error:
+
+                if attempt < self.max_retries:
+                    time.sleep(self.retry_delay * (2 ** attempt))
+                    continue
+
                 raise RuntimeError(
-                    "LLM response was truncated because it "
-                    "reached the token limit. Try a different model "
-                    "or reduce the prompt length."
+                    f"Connection error after retries: {error}"
                 )
 
-            return content
+            except requests.exceptions.HTTPError as error:
 
-        except requests.exceptions.Timeout:
-            raise RuntimeError(
-                "OpenRouter request timed out."
-            )
+                status_code = (
+                    error.response.status_code
+                    if error.response is not None
+                    else None
+                )
 
-        except requests.exceptions.HTTPError as error:
-            raise RuntimeError(
-                f"OpenRouter API error: "
-                f"{error.response.status_code} - "
-                f"{error.response.text}"
-            )
+                retryable_statuses = [429, 500, 502, 503, 504]
 
-        except requests.exceptions.RequestException as error:
-            raise RuntimeError(
-                f"Connection error: {error}"
-            )
+                if (
+                    status_code in retryable_statuses
+                    and attempt < self.max_retries
+                ):
+                    time.sleep(self.retry_delay * (2 ** attempt))
+                    continue
+
+                raise RuntimeError(
+                    f"OpenRouter API error: {status_code} - "
+                    f"{error.response.text if error.response is not None else error}"
+                )
+
+            except requests.exceptions.RequestException as error:
+
+                raise RuntimeError(
+                    f"OpenRouter request failed: {error}"
+                )
