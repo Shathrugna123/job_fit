@@ -1,48 +1,60 @@
 ﻿def evaluate_skill_gap_output(expected, actual):
 
-    results = {}
-
-    # Check required fields
     required_fields = [
         "matched_required_skills",
         "missing_required_skills",
         "matched_preferred_skills",
+        "missing_preferred_skills",
         "required_skill_coverage_percentage"
     ]
 
-    results["required_fields_present"] = all(
-        field in actual for field in required_fields
+    results = {}
+
+    results["required_fields_present"] = (
+        isinstance(actual, dict)
+        and all(field in actual for field in required_fields)
     )
 
     if not results["required_fields_present"]:
         results["overall_pass"] = False
         return results
 
-    # Compare skill lists
     skill_fields = [
         "matched_required_skills",
         "missing_required_skills",
-        "matched_preferred_skills"
+        "matched_preferred_skills",
+        "missing_preferred_skills"
     ]
+
+    results["skill_fields_valid"] = all(
+        isinstance(expected.get(field), list)
+        and isinstance(actual.get(field), list)
+        and all(isinstance(skill, str) for skill in expected[field])
+        and all(isinstance(skill, str) for skill in actual[field])
+        for field in skill_fields
+    )
+
+    if not results["skill_fields_valid"]:
+        results["overall_pass"] = False
+        return results
 
     for field in skill_fields:
 
-        expected_skills = {
-            skill.lower()
-            for skill in expected.get(field, [])
-        }
+        expected_skills = [
+            skill.strip().lower()
+            for skill in expected[field]
+        ]
 
-        actual_skills = {
-            skill.lower()
-            for skill in actual.get(field, [])
-            if isinstance(skill, str)
-        }
+        actual_skills = [
+            skill.strip().lower()
+            for skill in actual[field]
+        ]
 
         results[field + "_consistent"] = (
-            expected_skills == actual_skills
+            len(actual_skills) == len(set(actual_skills))
+            and sorted(expected_skills) == sorted(actual_skills)
         )
 
-    # Compare coverage percentage
     expected_coverage = expected.get(
         "required_skill_coverage_percentage"
     )
@@ -51,8 +63,17 @@
         "required_skill_coverage_percentage"
     )
 
+    results["coverage_type_valid"] = (
+        expected_coverage is None
+        or isinstance(expected_coverage, (int, float))
+    ) and (
+        actual_coverage is None
+        or isinstance(actual_coverage, (int, float))
+    )
+
     results["coverage_consistent"] = (
-        expected_coverage == actual_coverage
+        results["coverage_type_valid"]
+        and expected_coverage == actual_coverage
     )
 
     results["overall_pass"] = all(results.values())
@@ -62,27 +83,67 @@
 
 def evaluate_recommendation_priorities(expected, actual):
 
-    expected_items = {
-        item["skill"].lower(): item["priority"]
-        for item in expected.get("recommendations", [])
-    }
+    results = {}
 
-    actual_items = {
-        item["skill"].lower(): item["priority"]
-        for item in actual.get("learning_recommendations", [])
-        if isinstance(item, dict)
-        and isinstance(item.get("skill"), str)
-        and isinstance(item.get("priority"), str)
-    }
+    expected_list = expected.get("recommendations")
+    actual_list = actual.get("learning_recommendations")
 
-    results = {
-        "skills_consistent": (
-            set(expected_items) == set(actual_items)
-        ),
-        "priorities_consistent": (
-            expected_items == actual_items
+    results["recommendation_lists_valid"] = (
+        isinstance(expected_list, list)
+        and isinstance(actual_list, list)
+    )
+
+    if not results["recommendation_lists_valid"]:
+        results["overall_pass"] = False
+        return results
+
+    def valid_items(items):
+        return all(
+            isinstance(item, dict)
+            and isinstance(item.get("skill"), str)
+            and isinstance(item.get("priority"), str)
+            for item in items
         )
-    }
+
+    results["recommendation_items_valid"] = (
+        valid_items(expected_list)
+        and valid_items(actual_list)
+    )
+
+    if not results["recommendation_items_valid"]:
+        results["overall_pass"] = False
+        return results
+
+    expected_items = [
+        (
+            item["skill"].strip().lower(),
+            item["priority"].strip().lower()
+        )
+        for item in expected_list
+    ]
+
+    actual_items = [
+        (
+            item["skill"].strip().lower(),
+            item["priority"].strip().lower()
+        )
+        for item in actual_list
+    ]
+
+    expected_skills = [item[0] for item in expected_items]
+    actual_skills = [item[0] for item in actual_items]
+
+    results["no_duplicate_skills"] = (
+        len(actual_skills) == len(set(actual_skills))
+    )
+
+    results["skills_consistent"] = (
+        sorted(expected_skills) == sorted(actual_skills)
+    )
+
+    results["priorities_consistent"] = (
+        sorted(expected_items) == sorted(actual_items)
+    )
 
     results["overall_pass"] = all(results.values())
 
