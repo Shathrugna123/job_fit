@@ -14,12 +14,8 @@ resume_data = {
 }
 
 jd_data = {
-    "job_info": {
-        "title": "Python Backend Developer"
-    },
-    "required_skills": [
-        "Python", "Django", "Docker", "PostgreSQL"
-    ],
+    "job_info": {"title": "Python Backend Developer"},
+    "required_skills": ["Python", "Django", "Docker", "PostgreSQL"],
     "preferred_skills": ["AWS", "Git"]
 }
 
@@ -37,6 +33,12 @@ valid_response = {
     "overall_explanation": "The resume contains evidence of Python and Django skills.",
     "skill_gap_explanation": "Docker is not found in the supplied resume skills.",
     "strength_explanation": "The resume lists Python, Django and a JobFit AI project.",
+
+    "education_claims": ["B.Tech"],
+    "experience_claims": [],
+    "project_claims": ["JobFit AI"],
+    "certification_claims": [],
+
     "learning_recommendations": [
         {
             "skill": "Docker",
@@ -89,7 +91,7 @@ def run_pipeline_with_response(response):
         return result
 
 
-# TEST 1: Valid response
+# TEST 1
 print("\n========== TEST 1: VALID RESPONSE ==========")
 
 result = run_pipeline_with_response(
@@ -103,10 +105,17 @@ assert result["skill_gap_analysis"]["python_results"][
 
 assert len(result["learning_recommendations"]["llm_results"]) == 3
 
-print("PASSED: Valid response accepted.")
+assert result["evidence_validation"]["education"]["supported"] == [
+    "B.Tech"
+]
+
+assert result["evidence_validation"]["projects"]["supported"] == [
+    "JobFit AI"
+]
+
+print("PASSED: Valid response and evidence accepted.")
 
 
-# Helper for failure tests
 def expect_failure(test_name, response):
 
     print(f"\n========== {test_name} ==========")
@@ -124,14 +133,14 @@ def expect_failure(test_name, response):
     )
 
 
-# TEST 2: Invalid JSON
+# TEST 2
 expect_failure(
     "TEST 2: INVALID JSON",
     "{invalid json"
 )
 
 
-# TEST 3: Missing required field
+# TEST 3
 missing_field = deepcopy(valid_response)
 del missing_field["skill_gap_explanation"]
 
@@ -141,7 +150,7 @@ expect_failure(
 )
 
 
-# TEST 4: Incorrect priority
+# TEST 4
 incorrect_priority = deepcopy(valid_response)
 incorrect_priority["learning_recommendations"][0]["priority"] = "Low"
 
@@ -151,7 +160,7 @@ expect_failure(
 )
 
 
-# TEST 5: Duplicate skill
+# TEST 5
 duplicate_skill = deepcopy(valid_response)
 duplicate_skill["learning_recommendations"].append(
     deepcopy(duplicate_skill["learning_recommendations"][0])
@@ -163,5 +172,79 @@ expect_failure(
 )
 
 
+# TEST 6
+unsupported_project = deepcopy(valid_response)
+unsupported_project["project_claims"] = [
+    "JobFit AI",
+    "Production AWS deployment"
+]
+
+result = run_pipeline_with_response(
+    json.dumps(unsupported_project)
+)
+
+unsupported = result["evidence_validation"]["projects"]["unsupported"]
+
+assert unsupported == ["Production AWS deployment"]
+
+print("\n========== TEST 6: UNSUPPORTED PROJECT CLAIM ==========")
+print("PASSED: Unsupported project claim flagged.")
+
+
 print("\n========== FINAL RESULT ==========")
-print("ALL FIVE PIPELINE TESTS PASSED")
+print("ALL SEVEN PIPELINE TESTS PASSED")
+
+
+# TEST 7: ALL EVIDENCE CATEGORIES
+print("\n========== TEST 7: ALL EVIDENCE CATEGORIES ==========")
+
+all_category_claims = deepcopy(valid_response)
+
+all_category_claims["education_claims"] = [
+    "B.Tech",
+    "MBA"
+]
+
+all_category_claims["experience_claims"] = [
+    "Five years of senior engineering experience"
+]
+
+all_category_claims["project_claims"] = [
+    "JobFit AI",
+    "Production AWS deployment"
+]
+
+all_category_claims["certification_claims"] = [
+    "AWS Certified Solutions Architect"
+]
+
+result = run_pipeline_with_response(
+    json.dumps(all_category_claims)
+)
+
+validation = result["evidence_validation"]
+
+assert validation["education"]["supported"] == ["B.Tech"]
+assert validation["education"]["unsupported"] == ["MBA"]
+
+assert validation["experience"]["supported"] == []
+assert validation["experience"]["unsupported"] == [
+    "Five years of senior engineering experience"
+]
+
+assert validation["projects"]["supported"] == ["JobFit AI"]
+assert validation["projects"]["unsupported"] == [
+    "Production AWS deployment"
+]
+
+assert validation["certifications"]["supported"] == []
+assert validation["certifications"]["unsupported"] == [
+    "AWS Certified Solutions Architect"
+]
+
+print("Education: PASSED")
+print("Experience: PASSED")
+print("Projects: PASSED")
+print("Certifications: PASSED")
+print("TEST 7 PASSED")
+

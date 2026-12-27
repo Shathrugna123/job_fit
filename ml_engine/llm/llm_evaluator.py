@@ -148,3 +148,86 @@ def evaluate_recommendation_priorities(expected, actual):
     results["overall_pass"] = all(results.values())
 
     return results
+
+
+def evaluate_recommendation_quality(recommendations):
+
+    required_fields = [
+        "skill",
+        "purpose",
+        "job_relevance",
+        "topics_to_learn",
+        "practical_exercise",
+        "mini_project"
+    ]
+
+    results = {
+        "recommendation_list_valid": isinstance(recommendations, list),
+        "recommendations": [],
+        "overall_pass": False
+    }
+
+    if not results["recommendation_list_valid"]:
+        return results
+
+    if not recommendations:
+        results["overall_pass"] = True
+        return results
+
+    for index, recommendation in enumerate(recommendations):
+
+        item_result = {
+            "index": index,
+            "is_object": isinstance(recommendation, dict)
+        }
+
+        if not item_result["is_object"]:
+            item_result["overall_pass"] = False
+            results["recommendations"].append(item_result)
+            continue
+
+        for field in required_fields:
+            item_result[field + "_valid"] = (
+                field in recommendation
+            )
+
+        for field in [
+            "skill",
+            "purpose",
+            "job_relevance",
+            "practical_exercise",
+            "mini_project"
+        ]:
+            value = recommendation.get(field)
+
+            item_result[field + "_valid"] = (
+                isinstance(value, str)
+                and bool(value.strip())
+            )
+
+        topics = recommendation.get("topics_to_learn")
+
+        item_result["topics_to_learn_valid"] = (
+            isinstance(topics, list)
+            and len(topics) > 0
+            and all(
+                isinstance(topic, str) and topic.strip()
+                for topic in topics
+            )
+        )
+
+        item_result["overall_pass"] = all(
+            value
+            for key, value in item_result.items()
+            if key.endswith("_valid")
+        )
+
+        results["recommendations"].append(item_result)
+
+    results["overall_pass"] = all(
+        item["overall_pass"]
+        for item in results["recommendations"]
+    )
+
+    return results
+

@@ -16,6 +16,12 @@ valid_output = {
     "overall_explanation": "The candidate matches several required skills.",
     "skill_gap_explanation": "Docker is not found in the resume.",
     "strength_explanation": "Python and Django are supported by resume evidence.",
+
+    "education_claims": ["B.Tech"],
+    "experience_claims": [],
+    "project_claims": ["JobFit AI"],
+    "certification_claims": [],
+
     "learning_recommendations": [
         {
             "skill": "Docker",
@@ -102,6 +108,23 @@ try:
         expected_recommendations
     )
     raise AssertionError("Missing field was not detected.")
+
+except ValueError as error:
+    print("PASSED:", error)
+
+
+# TEST 4: Missing evidence field
+print("\n========== TEST 4: MISSING EVIDENCE FIELD ==========")
+
+missing_evidence = dict(valid_output)
+del missing_evidence["education_claims"]
+
+try:
+    validate_combined_llm_output(
+        missing_evidence,
+        expected_recommendations
+    )
+    raise AssertionError("Missing evidence field was not detected.")
 
 except ValueError as error:
     print("PASSED:", error)

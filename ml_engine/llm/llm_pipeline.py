@@ -7,6 +7,9 @@ from ml_engine.llm.strength_analyzer import (
 from ml_engine.llm.recommendation_engine import (
     generate_skill_recommendations
 )
+from ml_engine.llm.evidence_validator import (
+    validate_candidate_evidence
+)
 from ml_engine.llm.llm_client import OpenRouterClient
 from ml_engine.llm.structured_output import (
     parse_llm_json,
@@ -27,7 +30,6 @@ def analyze_candidate(resume_data, jd_data, ranking_data):
         skill_gaps
     )
 
-    # Exclude candidate-identifying information.
     resume_context = {
         "skills": resume_data.get("skills", []),
         "education": resume_data.get("education", []),
@@ -36,7 +38,6 @@ def analyze_candidate(resume_data, jd_data, ranking_data):
         "certifications": resume_data.get("certifications", [])
     }
 
-    # Send only approved numerical ranking fields to the LLM.
     allowed_ranking_fields = [
         "tfidf_score",
         "bm25_score",
@@ -59,6 +60,7 @@ def analyze_candidate(resume_data, jd_data, ranking_data):
 
     prompt = f"""
 You are JobFit AI, a resume and job description analysis assistant.
+
 Analyze the candidate using only the supplied evidence.
 
 RESUME INFORMATION:
@@ -80,30 +82,43 @@ PYTHON LEARNING PRIORITIES:
 {learning_priorities}
 
 TASK:
-1. Write an overall explanation of the candidate's evidence against the job.
+1. Explain the candidate's evidence against the job.
 2. Explain the identified skill gaps.
 3. Explain the identified strengths and weaknesses.
-4. Generate practical learning recommendations for each missing skill.
+4. Generate learning recommendations for each missing skill.
+5. Extract structured education, experience, project and certification evidence.
 
 STRICT RULES:
 - Python-generated skill gaps are authoritative.
 - Python-generated strengths and weaknesses are authoritative.
 - Do not add, remove or change recommendation skills.
 - Do not change recommendation priorities.
+- Evidence claims must be copied from information explicitly present in the resume.
 - Do not invent qualifications, experience, deployments or achievements.
-- A project name does not prove that it was deployed or commercially used.
-- Missing resume information is not proof of missing ability.
+- A project name does not prove deployment or commercial usage.
+- Missing information is not proof of missing ability.
+- If a category has no evidence, return an empty list.
 - Do not describe the ML ranking score as a hiring probability.
 - Do not make a final hiring decision.
-- Use only the supplied evidence.
 - Return valid JSON only.
 - Do not use Markdown code fences.
+
+STRUCTURED EVIDENCE FIELD RULES:
+- education_claims: Exact education details found in the resume.
+- experience_claims: Exact experience details found in the resume.
+- project_claims: Exact project details found in the resume.
+- certification_claims: Exact certification details found in the resume.
+- Do not add interpretations or inferred achievements to these fields.
 
 RETURN EXACTLY THIS JSON STRUCTURE:
 {{
     "overall_explanation": "...",
     "skill_gap_explanation": "...",
     "strength_explanation": "...",
+    "education_claims": [],
+    "experience_claims": [],
+    "project_claims": [],
+    "certification_claims": [],
     "learning_recommendations": [
         {{
             "skill": "...",
@@ -129,6 +144,23 @@ RETURN EXACTLY THIS JSON STRUCTURE:
         learning_priorities
     )
 
+    # Python is authoritative for matched skills.
+    claims = {
+        "skills": (
+            skill_gaps.get("matched_required_skills", [])
+            + skill_gaps.get("matched_preferred_skills", [])
+        ),
+        "education": llm_result["education_claims"],
+        "experience": llm_result["experience_claims"],
+        "projects": llm_result["project_claims"],
+        "certifications": llm_result["certification_claims"]
+    }
+
+    evidence_validation = validate_candidate_evidence(
+        claims,
+        resume_data
+    )
+
     return {
         "ranking": ranking_data,
         "skill_gap_analysis": {
@@ -143,5 +175,6 @@ RETURN EXACTLY THIS JSON STRUCTURE:
             "python_results": learning_priorities,
             "llm_results": llm_result["learning_recommendations"]
         },
-        "overall_explanation": llm_result["overall_explanation"]
+        "overall_explanation": llm_result["overall_explanation"],
+        "evidence_validation": evidence_validation
     }

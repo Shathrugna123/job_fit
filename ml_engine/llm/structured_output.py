@@ -60,15 +60,19 @@ def validate_llm_output(data):
 def validate_combined_llm_output(data, expected_recommendations):
 
     """
-    Validate the combined LLM response and compare its
-    recommendation skills and priorities with Python results.
+    Validate the combined LLM response, evidence fields,
+    and recommendation consistency.
     """
 
     required_fields = [
         "overall_explanation",
         "skill_gap_explanation",
         "strength_explanation",
-        "learning_recommendations"
+        "learning_recommendations",
+        "education_claims",
+        "experience_claims",
+        "project_claims",
+        "certification_claims"
     ]
 
     if not isinstance(data, dict):
@@ -90,6 +94,28 @@ def validate_combined_llm_output(data, expected_recommendations):
         if not isinstance(data[field], str):
             raise ValueError(
                 f"{field} must be a string."
+            )
+
+    evidence_fields = [
+        "education_claims",
+        "experience_claims",
+        "project_claims",
+        "certification_claims"
+    ]
+
+    for field in evidence_fields:
+
+        if not isinstance(data[field], list):
+            raise ValueError(
+                f"{field} must be a list."
+            )
+
+        if not all(
+            isinstance(item, str) and item.strip()
+            for item in data[field]
+        ):
+            raise ValueError(
+                f"Every item in {field} must be a non-empty string."
             )
 
     recommendations = data["learning_recommendations"]
