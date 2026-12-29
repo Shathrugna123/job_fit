@@ -1,4 +1,5 @@
 ﻿import json
+import sys
 
 from ml_engine.llm.llm_pipeline import analyze_candidate
 
@@ -40,14 +41,39 @@ ranking_data = {
 print("\n========== LIVE JOBFIT AI TEST ==========\n")
 
 try:
-
     result = analyze_candidate(
         resume_data,
         jd_data,
         ranking_data
     )
 
-    print("OVERALL EXPLANATION:")
+    assert result["llm_status"]["status"] == "success", (
+        "LLM returned fallback: "
+        + str(result["llm_status"].get("reason"))
+    )
+
+    assert isinstance(result["overall_explanation"], str)
+    assert result["overall_explanation"].strip()
+
+    assert isinstance(
+        result["skill_gap_analysis"]["llm_explanation"], str
+    )
+
+    assert isinstance(
+        result["strength_analysis"]["llm_explanation"], str
+    )
+
+    recommendations = result["learning_recommendations"]["llm_results"]
+
+    assert isinstance(recommendations, list)
+    assert len(recommendations) > 0
+
+    assert "evidence_validation" in result
+    assert "recommendation_quality" in result
+
+    print("LLM STATUS:", result["llm_status"]["status"])
+
+    print("\nOVERALL EXPLANATION:")
     print(result["overall_explanation"])
 
     print("\nSKILL GAP EXPLANATION:")
@@ -57,15 +83,13 @@ try:
     print(result["strength_analysis"]["llm_explanation"])
 
     print("\nLEARNING RECOMMENDATIONS:")
+    print(json.dumps(recommendations, indent=4))
 
-    for item in result["learning_recommendations"]["llm_results"]:
+    print("\nEVIDENCE VALIDATION:")
+    print(json.dumps(result["evidence_validation"], indent=4))
 
-        print("\nSkill:", item["skill"])
-        print("Priority:", item["priority"])
-        print("Purpose:", item["purpose"])
-        print("Topics:", item["topics_to_learn"])
-        print("Exercise:", item["practical_exercise"])
-        print("Mini project:", item["mini_project"])
+    print("\nRECOMMENDATION QUALITY:")
+    print(json.dumps(result["recommendation_quality"], indent=4))
 
     print("\nRANKING:")
     print(json.dumps(result["ranking"], indent=4))
@@ -73,7 +97,6 @@ try:
     print("\nLIVE PIPELINE TEST PASSED")
 
 except Exception as error:
-
     print("\nLIVE PIPELINE TEST FAILED")
     print(type(error).__name__, ":", error)
-
+    sys.exit(1)
