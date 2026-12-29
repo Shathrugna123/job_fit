@@ -106,16 +106,18 @@ STRICT RULES:
 
 STRUCTURED EVIDENCE FIELD RULES:
 - All four evidence fields MUST contain lists of non-empty strings.
-- Never return dictionaries, objects, numbers, null values or nested lists.
-- education_claims: Convert each education object into a concise string using only its available factual fields.
-- experience_claims: Convert each experience object into a concise string using only its available factual fields.
-- project_claims: Convert each project object into a concise string using only its available factual fields.
-- certification_claims: Convert each certification object into a concise string using only its available factual fields.
-- Example: {{"degree": "B.Tech Computer Science"}} becomes "B.Tech Computer Science".
-- Do not invent missing fields or combine unrelated facts.
+- Copy evidence directly from the supplied RESUME INFORMATION.
+- Every evidence claim MUST exactly preserve the original source string.
+- Do not paraphrase, summarize, rewrite, or combine multiple source fields.
+- Do not add information that is not explicitly present in the source.
+- education_claims: Copy exact education field values separately.
+- experience_claims: Copy exact experience responsibility strings separately.
+- project_claims: Copy exact project field values separately.
+- certification_claims: Copy exact certification strings.
+- Ignore standalone bullet symbols and empty values.
+- Do not classify experience entries as projects unless they appear in the projects field.
 - If a category contains no usable evidence, return an empty list.
-- Preserve the original factual meaning of every claim.
-
+- Preserve dates, names, institutions, titles and wording exactly.
 RETURN EXACTLY THIS JSON STRUCTURE:
 {{
     "overall_explanation": "...",

@@ -34,32 +34,33 @@ def collect_resume_evidence(resume_data):
         for category in categories
     }
 
+    def collect_strings(value):
+
+        collected = []
+
+        if isinstance(value, str):
+            collected.append(value)
+
+        elif isinstance(value, dict):
+            for nested_value in value.values():
+                collected.extend(collect_strings(nested_value))
+
+        elif isinstance(value, list):
+            for nested_value in value:
+                collected.extend(collect_strings(nested_value))
+
+        return collected
+
     for category in categories:
 
         values = resume_data.get(category, [])
 
-        if not isinstance(values, list):
-            continue
+        for item in collect_strings(values):
 
-        for item in values:
+            normalized = normalize_text(item)
 
-            if isinstance(item, str):
-
-                normalized = normalize_text(item)
-
-                if normalized:
-                    evidence[category].add(normalized)
-
-            elif isinstance(item, dict):
-
-                for value in item.values():
-
-                    if isinstance(value, str):
-
-                        normalized = normalize_text(value)
-
-                        if normalized:
-                            evidence[category].add(normalized)
+            if normalized and normalized not in {"?", "-", "?"}:
+                evidence[category].add(normalized)
 
     return evidence
 

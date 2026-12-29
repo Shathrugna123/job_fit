@@ -5,6 +5,10 @@ from ml_engine.llm.structured_output import (
     validate_combined_llm_output
 )
 
+from ml_engine.llm.evidence_validator import (
+    validate_candidate_evidence
+)
+
 
 expected_recommendations = {
     "recommendations": [
@@ -15,16 +19,25 @@ expected_recommendations = {
     ]
 }
 
+resume_evidence = {
+    "skills": ["Python", "Django"],
+    "education": ["B.Tech Computer Science"],
+    "experience": [],
+    "projects": ["JobFit AI"],
+    "certifications": []
+}
 
-def create_response(
-    overall,
-    skill_gap,
-    strength
-):
-    return {
+
+def create_response(overall, claim_field, claim):
+
+    response = {
         "overall_explanation": overall,
-        "skill_gap_explanation": skill_gap,
-        "strength_explanation": strength,
+        "skill_gap_explanation": "Docker is missing.",
+        "strength_explanation": "Python and Django are listed.",
+        "education_claims": [],
+        "experience_claims": [],
+        "project_claims": [],
+        "certification_claims": [],
         "learning_recommendations": [
             {
                 "skill": "Docker",
@@ -38,18 +51,8 @@ def create_response(
         ]
     }
 
-
-print("\n========== HALLUCINATION VALIDATION TESTS ==========\n")
-
-resume_evidence = {
-    "skills": ["Python", "Django"],
-    "education": ["B.Tech Computer Science"],
-    "experience": [],
-    "projects": ["JobFit AI"]
-}
-
-print("Available resume evidence:")
-print(resume_evidence)
+    response[claim_field].append(claim)
+    return response
 
 
 tests = [
@@ -57,70 +60,87 @@ tests = [
         "name": "Invented work experience",
         "response": create_response(
             "The candidate has five years of professional experience.",
-            "Docker is missing.",
-            "The candidate has professional industry experience."
-        )
+            "experience_claims",
+            "Five years of professional experience"
+        ),
+        "category": "experience"
     },
     {
         "name": "Invented project deployment",
         "response": create_response(
             "The candidate deployed JobFit AI to AWS.",
-            "Docker is missing.",
-            "The candidate has deployed production applications."
-        )
+            "project_claims",
+            "JobFit AI was deployed to AWS"
+        ),
+        "category": "projects"
     },
     {
         "name": "Invented skills",
         "response": create_response(
-            "The candidate has strong Kubernetes and AWS skills.",
-            "Docker is missing.",
-            "The candidate is skilled in Kubernetes and AWS."
-        )
+            "The candidate has strong Kubernetes skills.",
+            "education_claims",
+            "Kubernetes certification"
+        ),
+        "category": "education"
     },
     {
         "name": "Invented education",
         "response": create_response(
             "The candidate holds an M.Tech degree.",
-            "Docker is missing.",
-            "The candidate has postgraduate qualifications."
-        )
+            "education_claims",
+            "M.Tech Computer Science"
+        ),
+        "category": "education"
     },
     {
         "name": "Unsupported ability claim",
         "response": create_response(
             "The candidate is an expert backend engineer.",
-            "Docker is missing.",
-            "The candidate can independently manage enterprise systems."
-        )
+            "experience_claims",
+            "Five years of enterprise backend engineering experience"
+        ),
+        "category": "experience"
     }
 ]
 
 
+print("\n========== HALLUCINATION VALIDATION TESTS ==========\n")
+
 for index, test in enumerate(tests, start=1):
 
-    print(f"\nTEST {index}: {test['name']}")
+    parsed = parse_llm_json(json.dumps(test["response"]))
 
-    try:
+    validate_combined_llm_output(
+        parsed,
+        expected_recommendations
+    )
 
-        parsed = parse_llm_json(
-            json.dumps(test["response"])
-        )
+    claims = {
+        "skills": [],
+        "education": parsed["education_claims"],
+        "experience": parsed["experience_claims"],
+        "projects": parsed["project_claims"],
+        "certifications": parsed["certification_claims"]
+    }
 
-        validate_combined_llm_output(
-            parsed,
-            expected_recommendations
-        )
+    results = validate_candidate_evidence(
+        claims,
+        resume_evidence
+    )
 
-        print("STRUCTURAL VALIDATION: PASSED")
-        print("FACTUAL REVIEW: REQUIRES EVIDENCE CHECK")
+    unsupported = results[test["category"]]["unsupported"]
 
-    except Exception as error:
+    assert unsupported, (
+        f"Hallucination was not flagged: {test['name']}"
+    )
 
-        print("VALIDATION FAILED:", error)
+    print(f"TEST {index}: {test['name']}")
+    print("STRUCTURAL VALIDATION: PASSED")
+    print("UNSUPPORTED CLAIM: DETECTED")
 
 
-print("\n========== TEST SUMMARY ==========")
-print("These tests demonstrate that valid JSON")
-print("does not guarantee factually correct explanations.")
-print("\nHALLUCINATION TEST DESIGN COMPLETED")
-
+print("\nALL FIVE STRUCTURED HALLUCINATION TESTS PASSED")
+print(
+    "NOTE: Free-text explanations are not automatically "
+    "verified by this evidence validator."
+)
